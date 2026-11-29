@@ -170,3 +170,12 @@
   large one. Keeping empty departments makes unmeasured areas visible (RQ3).
 - **Note:** Urbanisation-class tables have no population denominator,
   because population per class is not computed.
+
+  ## 2026-11-29 – Zero latency treated as missing
+- **Decision:** Tile rows with an average latency of 0 ms are given a missing
+  latency. They are excluded from latency averages and cannot be classified
+  Good or Usable.
+- **Reason:** 3 mobile tile rows, 1 test each, report 0 ms idle latency but
+  705–1,622 ms latency under load, which is contradictory: the idle latency
+  measurement failed. Treating it as missing avoids crediting unmeasured low
+  latency. Impact: 3 of about 244,000 tests.

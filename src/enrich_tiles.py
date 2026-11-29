@@ -56,6 +56,12 @@ tiles = tiles.merge(unique[["quadkey", "pop", "smod_code", "urban_class"]],
 tiles["download_mbps"] = tiles["avg_d_kbps"] / 1000
 tiles["upload_mbps"] = tiles["avg_u_kbps"] / 1000
 
+# 5b. A latency of 0 ms is a failed measurement: treat it as missing
+bad_lat = tiles["avg_lat_ms"] <= 0
+tiles.loc[bad_lat, "avg_lat_ms"] = np.nan
+print(f"Latency set to missing (0 ms): {int(bad_lat.sum())} tile rows, "
+      f"{int(tiles.loc[bad_lat, 'tests'].sum())} tests")
+
 # 6. Usability tier, checked from the top down, for both threshold scenarios
 def assign_tier(df, t):
     d, u, lat = df["download_mbps"], df["upload_mbps"], df["avg_lat_ms"]

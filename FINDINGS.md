@@ -31,13 +31,15 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Status:** Verified (volume); effect on trends to be assessed.
   Part of the growth comes from heavy-tester spikes rather than more users (see F9).
 
-### F4. Mobile volume may be too low for department-level analysis
-- **Observation:** 2,722 to 8,340 mobile tests per quarter inside Cameroon,
-  spread across 58 departments, which is 47 to 144 tests per department on
-  average, and tests are concentrated in cities.
-- **Implication:** Many departments will likely fall below the 30-test rule
-  for mobile. Option to evaluate: pool mobile quarters into half-years.
-- **Status:** Open. To decide after Step 8 counts.
+### F4. Mobile and fixed volume too low for quarterly department analysis (updated)
+- **Observation:** Departments with fewer than 30 tests per quarter: fixed
+  35 to 43 of 58 (60–74%); mobile 32 to 47 of 58 (55–81%), depending on
+  the quarter.
+- **Implication:** Quarterly results are only reliable at country, region and
+  metropolis-vs-rest level. Department results need pooling over longer
+  periods; some departments remain below 30 tests even over the whole period
+  (see F7).
+- **Status:** Verified. Pooling decision pending.
 
 ## Step 6 – Clipping to Cameroon (2026-11-29)
 
@@ -70,16 +72,18 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   any national or regional trend checked with and without the metropolises.
 - **Status:** Mostly resolved.
 
-### F7. Two departments never measured, both in the North-West
-- **Observation:** Over the whole period, Menchum has no fixed tiles and
-  Ngo-Ketunjia has no mobile tiles. Both are in the North-West region.
-- **Hypotheses:** Low population or smartphone use, Ookla's location
-  filtering, or the effect of insecurity in the region since 2016–2017.
-  To support with sources before any claim.
-- **Wording rule:** These departments are "unmeasured", not "unconnected".
-- **Next action:** In Step 8, check whether neighbouring North-West
-  departments also have very few tests.
-- **Status:** Open.
+### F7. The North-West outside Bamenda is barely measured (updated)
+- **Observation:** Total tests over 11 quarters (fixed / mobile): Mezam
+  (Bamenda) 7,691 / 961; Boyo 130 / 21; Donga-Mantung 26 / 1; Menchum 0 / 23;
+  Momo 6 / 4; Bui 5 / 3; Ngo-Ketunjia 1 / 0.
+- **Interpretation:** Apart from Mezam, the six other North-West departments
+  together have 168 fixed and 52 mobile tests in almost three years. The
+  pattern is regional, not limited to the two departments without tiles.
+- **Hypotheses:** Insecurity in the region since 2016–2017, low smartphone
+  use, or Ookla's location filtering. To support with sources and to compare
+  with tests per 1,000 people in other regions before any claim.
+- **Wording rule:** "Unmeasured", not "unconnected".
+- **Status:** Pattern verified; cause open.
 
 ### F8. The measured area is a tiny fraction of the territory
 - **Observation:** Each tile covers about 0.37 km². At most 1,702 fixed tiles
@@ -108,25 +112,22 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   under 5 tests are excluded from maps.
 - **Status:** Verified.
 
-### F12. About one fifth of the population lives in measured tiles
-- **Observation:** In 2026 Q3, 22.6% of Cameroon's population (WorldPop 2025)
-  lives in a tile with at least one fixed test, and 19.3% in a tile with at
-  least one mobile test.
-- **Implication:** For about four people in five, Ookla gives no direct
-  measurement in a given quarter. Core result for RQ3. "Measured" here
-  means at least one test in the quarter; the share over the whole period
-  will be higher (to compute in Step 8).
-- **Status:** Verified for 2026 Q3; other quarters in Step 8.
+### F12. Most of the population lives where no test is recorded (updated)
+- **Observation:** National share of population living in a measured tile,
+  per quarter: fixed from 14.4% (2024 Q1) to 22.6% (2026 Q3); mobile from
+  11.8% to 19.3%. Over the whole period, tiles measured at least once cover
+  33.0% (fixed) and 38.7% (mobile) of the population.
+- **Implication:** About two thirds of Cameroon's population live in tiles
+  never measured by Ookla over almost three years. Core result for RQ3.
+- **Status:** Verified.
 
-### F13. Fixed tiles show better usability than mobile tiles
-- **Observation:** 2026 Q3, share of tiles by tier (unweighted, all tiles):
-  fixed: Good 36.0%, Usable 37.0%, Basic 24.4%, Poor 2.6% (Usable or better
-  73.0%); mobile: Good 23.9%, Usable 18.6%, Basic 51.6%, Poor 5.9% (Usable
-  or better 42.5%).
-- **Caveat:** Unweighted tile shares, including low-confidence tiles.
-  Population-weighted department figures come in Step 8. Consistent with
-  F2's hypothesis that "fixed" includes Wi-Fi tests over home routers.
-- **Status:** Preliminary.
+### F13. Fixed and mobile usability are similar among measured people (updated)
+- **Observation:** Population-weighted share of measured people at Usable or
+  better (revised thresholds), 2026 Q3: fixed 91.1%, mobile 84.6%. Over the
+  period: fixed 78.6–91.9%, mobile 79.6–90.7%.
+- **Note:** The earlier unweighted tile shares (73.0% vs 42.5%) were driven by
+  the original latency thresholds and by low-test tiles.
+- **Status:** Verified (revised thresholds).
 
 ### F14. No urban advantage in tier shares; urban centres score lowest (updated)
 - **Observation:** Test-weighted tier shares, tiles with at least 5 tests, all
@@ -169,3 +170,65 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Caveat:** Ookla gives averages per tile; medians here are medians of tile
   averages, not of individual tests.
 - **Status:** Verified.
+
+### F17. Fixed and mobile latency move in opposite directions (updated)
+- **Observation (national):** Test-weighted fixed latency fell from 197.9 ms
+  (2024 Q1) to 69.4 ms (2026 Q3), −65%. Mobile latency rose from 95.9 ms
+  (2024 Q2) to 124.1 ms (2026 Q3), +29%.
+- **Fixed, by region (regions with ≥ 30 tests):**
+  1. A simultaneous step between 2024 Q1 and Q2 in most regions: North
+     −150 ms, South −94, North-West −85, West −81, Centre −57,
+     South-West −53, Littoral −37.
+  2. Then a gradual decline in every region through 2025, levelling off at
+     about 50–90 ms in 2026 (e.g. Centre 158 → 65 ms, Littoral 145 → 73 ms,
+     2024 Q2 → 2026 Q3).
+- **Interpretation (fixed):** A single new test server would produce one step,
+  not a seven-quarter decline. The synchronised movement across regions
+  points to a national-level factor on the path to test servers: backbone,
+  international transit, peering at the internet exchange, content caching,
+  or test servers added over time. The 2024 Q2 step may include a
+  measurement change.
+- **Caveat:** In 2024 Q1, several regions have fewer than 30 tests, so the
+  national 197.9 ms partly reflects which regions were measured.
+- **Mobile, by region:** No common trend; most regions vary between about
+  80 and 160 ms, consistent with low test counts. Exception: Littoral
+  (Douala) rises steadily from 65 ms (2024 Q1) to 133 ms (2026 Q3), roughly
+  double; Centre rises less regularly from 74 to 103 ms.
+- **Interpretation (mobile):** Consistent with growing congestion in Douala's
+  mobile network. To test with latency under load (Phase 2).
+- **Next action:** Find external evidence: history of Ookla test servers in
+  Cameroon, public information on national backbone, internet exchange and
+  caching changes in 2024–2026.
+- **Status:** Pattern verified; causes open.
+
+### F18. Results are highly sensitive to the latency threshold
+- **Observation:** Fixed, share of measured people at Usable or better:
+  revised thresholds 78.6% → 91.1% (2024 Q1 → 2026 Q3); original thresholds
+  12.1% → 74.7%. Mobile: revised 79.6% → 84.6%; original 63.2% → 41.4%.
+- **Implication:** With the original thresholds, almost the whole fixed trend
+  comes from latency (F17). The article must report both scenarios and
+  explain why the revised thresholds are the main ones (F15).
+- **Status:** Verified.
+
+### F19. The main divide is measurement, not quality among the measured
+- **Observation:** 2026 Q3, metropolises (Wouri + Mfoundi) vs rest of the
+  country. Share of population in measured tiles: fixed 77.3% vs 7.0%;
+  mobile 61.1% vs 7.3%. Usable or better among measured people: fixed 93.2%
+  vs 84.3%; mobile 85.3% vs 82.8%. Fixed download: 32.8 vs 41.7 Mbps.
+  Metropolises account for 76.5% of fixed tests and 60.3% of mobile tests.
+- **Interpretation:** Outside Douala and Yaoundé, more than 92% of people live
+  where no test was recorded in the quarter. Among those measured, quality is
+  only somewhat lower than in the metropolises.
+- **Implication for RQ1:** The hypothesis ("less than half outside the
+  metropolises reach Usable") is not supported for measured people. RQ1 must
+  be answered with the measured share alongside: quality is known for only a
+  small minority outside the metropolises.
+- **Status:** Verified (2026 Q3). Trend over quarters to compute for RQ2.
+
+### F20. RQ2 hypothesis cannot yet be assessed
+- **Observation:** The metropolis vs rest quality gap in 2026 Q3 is small
+  (8.9 points fixed, 2.5 points mobile, Usable or better), but the trend
+  over quarters has not been computed yet.
+- **Next action:** Phase 2, round 4: quarterly gap, absolute and relative,
+  with and without the 2026 heavy-tester quarters (F9).
+- **Status:** Open.
