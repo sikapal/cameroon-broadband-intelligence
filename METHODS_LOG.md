@@ -157,3 +157,16 @@
   are reported in the article.
 - **Alternative rejected:** Keeping 50/100 ms, which would label most fast
   connections as "Basic" and misdescribe what users can do.
+
+  ## 2026-11-29 – Aggregation rules
+- **Decision:** Speeds and latency are averaged with test weights; tier
+  shares are weighted by population living in measured tiles. Every area
+  (department, region, country, metropolises vs rest, urbanisation class)
+  is computed directly from tiles. Every department appears in every
+  quarter, including those with no tests.
+- **Reason:** Test weighting reproduces the average over individual tests.
+  Population weighting expresses tiers in people, matching RQ1. Averaging
+  department averages would give a small department the same weight as a
+  large one. Keeping empty departments makes unmeasured areas visible (RQ3).
+- **Note:** Urbanisation-class tables have no population denominator,
+  because population per class is not computed.
