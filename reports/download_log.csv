@@ -1,5 +1,4 @@
 net_type,year,quarter,rows,tests,seconds,downloaded_on
-fixed,2024,1,1217,14241,2273,2026-11-24
 fixed,2024,1,1217,14241,72,2026-11-28
 fixed,2024,2,1283,12656,81,2026-11-28
 fixed,2024,3,1475,16741,103,2026-11-28

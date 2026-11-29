@@ -117,3 +117,14 @@
   data, so download dates are recorded in reports/download_log.csv.
 - **Alternative rejected:** Shapefile format (larger, slower, no latency
   under load fields).
+
+  ## 2026-11-29 – Assigning tiles to departments
+- **Decision:** Each Ookla tile is assigned to the department containing its
+  centre point (computed in EPSG:3857, then returned to EPSG:4326). Tiles
+  whose centre lies outside Cameroon are dropped.
+- **Reason:** Tiles are about 610 m wide, so the centre gives each tile exactly
+  one department, with no double counting on borders. The share of tests
+  kept per quarter is recorded in reports/clip_summary.csv.
+- **Alternative rejected:** Splitting tiles across departments by overlapping
+  area. More precise on borders, but Ookla gives one average per tile, so
+  splitting it would invent sub-tile detail that does not exist.
