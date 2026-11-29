@@ -144,3 +144,16 @@
   inside the tile, computed once per unique tile.
 - **Reason:** Allows results to be expressed in people, not tiles, and
   measures how much of the population lives in measured tiles.
+
+  ## 2026-11-29 – Latency thresholds revised
+- **Decision:** Good tier latency < 100 ms (was < 50 ms); Usable tier latency
+  < 300 ms (was < 100 ms). Speed thresholds unchanged.
+- **Reason:** The first run showed latency decided the tier for about 41% of
+  tiles (F15). The original values were stricter than published application
+  requirements: < 150 ms one-way, about < 300 ms round trip, for voice and
+  video (RingCentral QoS guidelines). Ookla latency is round trip.
+- **Transparency:** This change was made after seeing initial results. The
+  original thresholds are kept as a sensitivity scenario, and both results
+  are reported in the article.
+- **Alternative rejected:** Keeping 50/100 ms, which would label most fast
+  connections as "Basic" and misdescribe what users can do.

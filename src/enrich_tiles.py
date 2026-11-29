@@ -56,15 +56,18 @@ tiles = tiles.merge(unique[["quadkey", "pop", "smod_code", "urban_class"]],
 tiles["download_mbps"] = tiles["avg_d_kbps"] / 1000
 tiles["upload_mbps"] = tiles["avg_u_kbps"] / 1000
 
-# 6. Usability tier, checked from the top down
-t = config["tiers"]
-d, u, lat = tiles["download_mbps"], tiles["upload_mbps"], tiles["avg_lat_ms"]
-conditions = [
-    (d >= t["good"]["down"]) & (u >= t["good"]["up"]) & (lat < t["good"]["latency"]),
-    (d >= t["usable"]["down"]) & (u >= t["usable"]["up"]) & (lat < t["usable"]["latency"]),
-    (d >= t["basic"]["down"]),
-]
-tiles["tier"] = np.select(conditions, ["good", "usable", "basic"], default="poor")
+# 6. Usability tier, checked from the top down, for both threshold scenarios
+def assign_tier(df, t):
+    d, u, lat = df["download_mbps"], df["upload_mbps"], df["avg_lat_ms"]
+    conditions = [
+        (d >= t["good"]["down"]) & (u >= t["good"]["up"]) & (lat < t["good"]["latency"]),
+        (d >= t["usable"]["down"]) & (u >= t["usable"]["up"]) & (lat < t["usable"]["latency"]),
+        (d >= t["basic"]["down"]),
+    ]
+    return np.select(conditions, ["good", "usable", "basic"], default="poor")
+
+tiles["tier"] = assign_tier(tiles, config["tiers"]["main"])
+tiles["tier_original"] = assign_tier(tiles, config["tiers"]["original"])
 
 # 7. Tile reliability flag
 tiles["low_confidence_tile"] = tiles["tests"] < config["reliability"]["min_tests_tile"]

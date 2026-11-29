@@ -30,7 +30,7 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   considered for RQ2 and RQ3.
 - **Status:** Verified (volume); effect on trends to be assessed.
   Part of the growth comes from heavy-tester spikes rather than more users (see F9).
-  
+
 ### F4. Mobile volume may be too low for department-level analysis
 - **Observation:** 2,722 to 8,340 mobile tests per quarter inside Cameroon,
   spread across 58 departments, which is 47 to 144 tests per department on
@@ -88,3 +88,84 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Implication:** Area is the wrong denominator. Representativeness must be
   measured by population living in measured tiles (Step 7).
 - **Status:** Verified (area); population share to come in Step 7.
+
+## Step 7 – Population, tiers and urbanisation (2026-11-29)
+
+### F10. Tile dataset composition
+- **Observation:** 27,199 tile rows (type × quarter), 6,258 unique tiles.
+  Urbanisation class of unique tiles (GHS-SMOD 2025): urban centre 2,835
+  (45.3%), rural 2,126 (34.0%), urban cluster 1,296 (20.7%), water 1.
+  139 unique tiles (2.2%) have zero WorldPop population.
+- **Interpretation:** Nearly half of measured tiles are in urban centres,
+  confirming that tests concentrate in cities. Zero-population tiles are
+  probably roads, markets, offices or other non-residential places.
+- **Status:** Verified.
+
+### F11. Most tiles have very few tests
+- **Observation:** 17,637 of 27,199 tile rows (64.8%) have fewer than 5 tests.
+- **Implication:** Individual tiles are too noisy to interpret alone.
+  Conclusions must come from test-weighted department aggregates; tiles
+  under 5 tests are excluded from maps.
+- **Status:** Verified.
+
+### F12. About one fifth of the population lives in measured tiles
+- **Observation:** In 2026 Q3, 22.6% of Cameroon's population (WorldPop 2025)
+  lives in a tile with at least one fixed test, and 19.3% in a tile with at
+  least one mobile test.
+- **Implication:** For about four people in five, Ookla gives no direct
+  measurement in a given quarter. Core result for RQ3. "Measured" here
+  means at least one test in the quarter; the share over the whole period
+  will be higher (to compute in Step 8).
+- **Status:** Verified for 2026 Q3; other quarters in Step 8.
+
+### F13. Fixed tiles show better usability than mobile tiles
+- **Observation:** 2026 Q3, share of tiles by tier (unweighted, all tiles):
+  fixed: Good 36.0%, Usable 37.0%, Basic 24.4%, Poor 2.6% (Usable or better
+  73.0%); mobile: Good 23.9%, Usable 18.6%, Basic 51.6%, Poor 5.9% (Usable
+  or better 42.5%).
+- **Caveat:** Unweighted tile shares, including low-confidence tiles.
+  Population-weighted department figures come in Step 8. Consistent with
+  F2's hypothesis that "fixed" includes Wi-Fi tests over home routers.
+- **Status:** Preliminary.
+
+### F14. No urban advantage in tier shares; urban centres score lowest (updated)
+- **Observation:** Test-weighted tier shares, tiles with at least 5 tests, all
+  quarters. Usable or better: fixed: rural 57.7%, urban centre 54.4%, urban
+  cluster 65.9%; mobile: rural 57.7%, urban centre 43.8%, urban cluster
+  59.1%. Poor is at most 0.5% in every class.
+- **Explanation:** Speeds are similar across classes (median download 21–31
+  Mbps), but urban centres have the highest median latency (96 ms fixed,
+  101 ms mobile, vs 71–85 ms elsewhere). With the 100 ms Usable threshold,
+  latency decides the tier (see F15).
+- **Caveat:** Rural results rest on few reliable tile rows (267 fixed, 230
+  mobile, vs 5,784 and 2,608 in urban centres). Rural tests are also likely
+  biased toward places with coverage (selection bias).
+- **Hypothesis:** Congestion in dense urban cells and backhaul raises latency.
+  To test in Phase 2 by comparing idle latency with latency under load.
+- **Status:** Explained for the current thresholds; to re-check after the
+  threshold decision.
+
+### F15. Latency, not speed, determines the tier for about 4 in 10 tiles (updated)
+- **Observation:** 87.2% of fixed and 85.8% of mobile tile rows meet the
+  Usable speed conditions (≥ 3 Mbps down, ≥ 1 Mbps up). Of all tile rows,
+  40.7% (fixed) and 41.8% (mobile) meet them but have latency ≥ 100 ms, which
+  places them in Basic.
+- **Implication:** With the current thresholds, "Basic" mostly means "fast
+  but high latency", not "messaging only". Tier labels do not match what
+  the tiers measure.
+- **Next action:** Review latency thresholds against published application
+  requirements. A voice/video provider recommends < 150 ms one-way,
+  i.e. < 300 ms round trip (RingCentral QoS guidelines).
+- **Status:** Open, pending threshold decision.
+
+### F16. Median speeds are well above the Usable thresholds everywhere
+- **Observation:** Tiles with at least 5 tests, all quarters, medians:
+  fixed: rural 30.8 / 11.0 Mbps (down / up), urban centre 24.2 / 7.4, urban
+  cluster 24.9 / 9.0; mobile: rural 22.7 / 15.3, urban centre 25.7 / 15.6,
+  urban cluster 21.2 / 13.7.
+- **Implication:** For people in measured tiles, download speed is rarely the
+  limiting factor; latency and coverage are. The main quality gap may be
+  between measured and unmeasured areas (F12) rather than within measured ones.
+- **Caveat:** Ookla gives averages per tile; medians here are medians of tile
+  averages, not of individual tests.
+- **Status:** Verified.

@@ -10,10 +10,15 @@ reliability:
   min_tests_department: 30
   min_tests_tile: 5
 
-tiers:   # Mbps and ms
-  good:   {down: 10, up: 3, latency: 50}
-  usable: {down: 3,  up: 1, latency: 100}
-  basic:  {down: 1}
+tiers:            # Mbps and ms (latency is round trip)
+  main:           # revised 2026-11-29, see METHODS_LOG
+    good:   {down: 10, up: 3, latency: 100}
+    usable: {down: 3,  up: 1, latency: 300}
+    basic:  {down: 1}
+  original:       # first version, kept as sensitivity scenario
+    good:   {down: 10, up: 3, latency: 50}
+    usable: {down: 3,  up: 1, latency: 100}
+    basic:  {down: 1}
 
 paths:
   raw: data/raw
