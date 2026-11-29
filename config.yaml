@@ -30,3 +30,16 @@ ookla:
   base_url: https://ookla-open-data.s3.amazonaws.com/parquet/performance
   columns: [quadkey, tile, avg_d_kbps, avg_u_kbps, avg_lat_ms,
             avg_lat_down_ms, avg_lat_up_ms, tests, devices]
+
+ghsl:
+  file: GHS_SMOD_E2025_GLOBE_R2023A_54009_1000_V2_0.tif
+  epoch: 2025
+  classes:              # GHS-SMOD code -> project class
+    30: urban_centre
+    23: urban_cluster
+    22: urban_cluster
+    21: urban_cluster
+    13: rural
+    12: rural
+    11: rural
+    10: water

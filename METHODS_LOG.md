@@ -128,3 +128,19 @@
 - **Alternative rejected:** Splitting tiles across departments by overlapping
   area. More precise on borders, but Ookla gives one average per tile, so
   splitting it would invent sub-tile detail that does not exist.
+
+  ## 2026-11-29 – Urbanisation class per tile
+- **Decision:** Each tile gets the GHS-SMOD R2023A class (epoch 2025, 1 km)
+  read at its centre point, grouped into urban centre (30), urban cluster
+  (21–23), rural (11–13) and water (10). File: <file name>, downloaded <date>.
+- **Reason:** GHS-SMOD applies the UN-recommended Degree of Urbanisation
+  method, so results are comparable with OECD and EU studies. Sampling at
+  the tile centre avoids reprojecting the raster.
+- **Alternative rejected:** Using administrative status (city vs not), which
+  is not standardised and does not capture peri-urban areas.
+
+## 2026-11-29 – Population per tile
+- **Decision:** Tile population = sum of WorldPop 2025 cells whose centre lies
+  inside the tile, computed once per unique tile.
+- **Reason:** Allows results to be expressed in people, not tiles, and
+  measures how much of the population lives in measured tiles.
