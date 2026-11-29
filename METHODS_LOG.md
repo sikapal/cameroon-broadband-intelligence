@@ -106,3 +106,14 @@
 - **Alternative rejected:** Downloading full global files and clipping
   locally (several hundred MB per file, slow), or filtering by bounding
   box only (keeps many more tiles from neighbouring countries).
+
+
+  ## 2026-11-23 – Ookla data download
+- **Decision:** Download Ookla Open Data fixed and mobile Parquet tiles from
+  2024 Q1 to <last quarter found>, keeping only tiles in the 36 zoom-8
+  squares covering Cameroon. Columns kept: quadkey, tile, avg_d_kbps,
+  avg_u_kbps, avg_lat_ms, avg_lat_down_ms, avg_lat_up_ms, tests, devices.
+- **Reason:** Parquet allows remote, filtered reading. Ookla may revise past
+  data, so download dates are recorded in reports/download_log.csv.
+- **Alternative rejected:** Shapefile format (larger, slower, no latency
+  under load fields).
