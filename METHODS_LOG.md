@@ -179,3 +179,14 @@
   705–1,622 ms latency under load, which is contradictory: the idle latency
   measurement failed. Treating it as missing avoids crediting unmeasured low
   latency. Impact: 3 of about 244,000 tests.
+
+  ## 2026-11-29 – Reporting levels and pooling
+- **Decision:** Quarterly results for the country, regions and metropolises
+  vs rest. Department results pooled by year (2024, 2025, 2026 Q1–Q3): each
+  tile's quarters are combined, speeds re-weighted by tests, tiers
+  recomputed, and each tile's population counted once per year.
+- **Reason:** 35–43 (fixed) and 32–47 (mobile) of 58 departments have fewer
+  than 30 tests per quarter. Departments still under 30 tests in a year are
+  reported as insufficient data, itself a result for RQ3.
+- **Alternative rejected:** Quarterly department results (mostly unreliable);
+  whole-period pooling only (hides change over time).

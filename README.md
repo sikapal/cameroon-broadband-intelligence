@@ -57,12 +57,29 @@ everything from the original sources.
 ```bash
 git clone https://github.com/<your-username>/cameroon-broadband-intelligence.git
 cd cameroon-broadband-intelligence
-py -m venv .venv
-.venv\Scripts\activate     # Windows: .venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate           # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-<!-- Pipeline command to be added at the end of Phase 1 -->
+**Manual downloads** (place in `data/raw/`, see `config.yaml` for file names):
+- `boundaries/`: OCHA COD-AB shapefile for Cameroon (HDX)
+- `population/`: WorldPop `cmr_pop_2025_CN_100m_R2025A_v1.tif`
+- `ghsl/`: GHS-SMOD R2023A, epoch 2025, 1 km, Mollweide
+
+**Build the dataset:**
+
+```bash
+python src/run_pipeline.py --with-download   # first time: fetches Ookla data
+python src/run_pipeline.py                   # later rebuilds, no download
+```
+
+The Ookla download reads several hundred MB per quarter. On a slow
+connection, run `src/download_ookla.py` on a server and copy back
+`data/raw/ookla/`.
+
+Every run ends with `src/validate.py`. Data quality is documented in
+[`reports/data_quality.md`](reports/data_quality.md).
 
 ## Methodology notes
 
@@ -90,6 +107,11 @@ with permission.
 Code: <choose a license, e.g. MIT>. Data remains under each provider's license
 listed above; derived Ookla data is shared under CC BY-NC-SA 4.0.
 
+## Status
+ Phase 1 (data pipeline) complete – 2024 Q1 to 2026 Q3.
+Phase 2 (exploratory analysis) in progress.
+
 ## Author
 
 Sikapa Lucien – Telecommunications Engineer · www.sikapal.org
+

@@ -27,6 +27,7 @@ reg = pd.read_parquet(PROC / "regions.parquet")
 nat = pd.read_parquet(PROC / "national.parquet")
 metro = pd.read_parquet(PROC / "metro_vs_rest.parquet")
 pop_dep = pd.read_parquet(INTERIM / "population_departments.parquet")
+dep_y = pd.read_parquet(PROC / "departments_yearly.parquet")
 
 results = []
 
@@ -39,6 +40,14 @@ for name, t in [("tiles", tiles), ("departments", dep), ("regions", reg),
                 ("national", nat), ("metro_vs_rest", metro)]:
     got = t.groupby(TIME)["tests"].sum().reindex(ref.index)
     check(f"Tests conserved: {name}", (got == ref).all())
+
+
+ref_y = clipped.groupby(["net_type", "year"])["tests"].sum()
+got_y = dep_y.groupby(["net_type", "year"])["tests"].sum().reindex(ref_y.index)
+check("Tests conserved: departments_yearly", (got_y == ref_y).all())
+n_years = clipped["year"].nunique()
+check("Yearly departments: 58 rows per type and year",
+      len(dep_y) == 58 * 2 * n_years, f"{len(dep_y)} rows")
 
 # 2. No duplicate tiles
 check("No duplicate tile per type and quarter",

@@ -12,6 +12,7 @@ import rasterio
 import yaml
 from pyproj import Transformer
 from rasterstats import zonal_stats
+from common import assign_tier
 
 ROOT = Path(__file__).resolve().parent.parent
 with open(ROOT / "config.yaml", encoding="utf-8") as f:
@@ -63,14 +64,6 @@ print(f"Latency set to missing (0 ms): {int(bad_lat.sum())} tile rows, "
       f"{int(tiles.loc[bad_lat, 'tests'].sum())} tests")
 
 # 6. Usability tier, checked from the top down, for both threshold scenarios
-def assign_tier(df, t):
-    d, u, lat = df["download_mbps"], df["upload_mbps"], df["avg_lat_ms"]
-    conditions = [
-        (d >= t["good"]["down"]) & (u >= t["good"]["up"]) & (lat < t["good"]["latency"]),
-        (d >= t["usable"]["down"]) & (u >= t["usable"]["up"]) & (lat < t["usable"]["latency"]),
-        (d >= t["basic"]["down"]),
-    ]
-    return np.select(conditions, ["good", "usable", "basic"], default="poor")
 
 tiles["tier"] = assign_tier(tiles, config["tiers"]["main"])
 tiles["tier_original"] = assign_tier(tiles, config["tiers"]["original"])

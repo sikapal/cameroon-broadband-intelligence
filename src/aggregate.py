@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import geopandas as gpd
 import yaml
+from common import assign_tier
 
 ROOT = Path(__file__).resolve().parent.parent
 with open(ROOT / "config.yaml", encoding="utf-8") as f:
@@ -61,9 +62,10 @@ def aggregate(df, keys):
     return out.drop(columns=helper)
 
 
-def full_grid(out, keys, area_values):
-    """Make sure every area appears in every type and quarter, even with no tests."""
-    periods = tiles[TIME].drop_duplicates()
+def full_grid(out, keys, area_values, source=None):
+    """Make sure every area appears in every period, even with no tests."""
+    source = tiles if source is None else source
+    periods = source[TIME].drop_duplicates()
     grid = area_values[keys].drop_duplicates().merge(periods, how="cross")
     out = grid.merge(out, on=keys + TIME, how="left")
     for c in ["tests", "devices", "tiles", "pop_measured"]:
@@ -82,6 +84,30 @@ def add_population(out, keys):
     out["low_confidence"] = out["tests"] < MIN_TESTS
     return out
 
+def pool_by_year(df):
+    """Combine each tile's quarters into one row per year, then recompute tiers.
+
+    Speeds and latency are re-weighted by tests. A tile measured in several
+    quarters is counted once, so its population is not double counted.
+    """
+    d = df.copy()
+    sums = {"tests": "sum", "devices": "sum", "quarter": "nunique"}
+    for c in ["pop", "dept_code", "region_code", "metro_group", "urban_class"]:
+        sums[c] = "first"
+    for c in SPEED:
+        d[f"{c}_x"] = d[c].fillna(0) * d["tests"]
+        d[f"{c}_n"] = d["tests"].where(d[c].notna(), 0)
+        sums[f"{c}_x"] = "sum"
+        sums[f"{c}_n"] = "sum"
+    out = d.groupby(["quadkey", "net_type", "year"], as_index=False).agg(sums)
+    out = out.rename(columns={"quarter": "n_quarters_tile"})
+    for c in SPEED:
+        out[c] = out[f"{c}_x"] / out[f"{c}_n"].replace(0, np.nan)
+    out = out.drop(columns=[c for c in out.columns if c.endswith(("_x", "_n"))])
+    out["tier"] = assign_tier(out, config["tiers"]["main"])
+    out["tier_original"] = assign_tier(out, config["tiers"]["original"])
+    out["quarter"] = 0        # 0 = whole year (or year to date)
+    return out
 
 # Departments
 dep = aggregate(tiles, ["dept_code"])
@@ -105,6 +131,15 @@ metro = add_population(aggregate(tiles, ["metro_group"]), ["metro_group"])
 urb = aggregate(tiles[tiles["urban_class"] != "water"], ["urban_class"])
 urb["low_confidence"] = urb["tests"] < MIN_TESTS
 
+# Departments, pooled by year
+pooled = pool_by_year(tiles)
+dep_y = aggregate(pooled, ["dept_code"])
+dep_y = full_grid(dep_y, ["dept_code"], pop_dep, source=pooled)
+dep_y = add_population(dep_y, ["dept_code"])
+dep_y = dep_y.merge(pop_dep[["dept_code", "dept_name", "region_code"]], on="dept_code")
+n_q = tiles.groupby("year")["quarter"].nunique().rename("quarters_in_year")
+dep_y = dep_y.merge(n_q, left_on="year", right_index=True)
+
 # Checks
 tests_by_period = tiles.groupby(TIME)["tests"].sum()
 for name, t in [("departments", dep), ("regions", reg), ("national", nat), ("metro", metro)]:
@@ -116,9 +151,14 @@ assert len(reg) == 10 * n_periods
 tier_sum = dep.loc[dep["pop_measured"] > 0, [f"pct_{k}" for k in TIERS]].sum(axis=1)
 assert np.allclose(tier_sum, 100), "Tier shares do not sum to 100%"
 
+by_year = tiles.groupby(["net_type", "year"])["tests"].sum()
+got_y = dep_y.groupby(["net_type", "year"])["tests"].sum().reindex(by_year.index)
+assert (got_y == by_year).all(), "Tests not conserved: departments_yearly"
+
 # Save
 for name, t in [("departments", dep), ("regions", reg), ("national", nat),
-                ("metro_vs_rest", metro), ("urban_class", urb)]:
+                ("metro_vs_rest", metro), ("urban_class", urb),
+                ("departments_yearly", dep_y)]:
     t.to_parquet(PROCESSED / f"{name}.parquet", index=False)
 print("Saved 5 tables to data/processed/\n")
 
@@ -147,3 +187,7 @@ print("5. Population living in a tile measured at least once over the period")
 for nt in ["fixed", "mobile"]:
     u = tiles[tiles["net_type"] == nt].drop_duplicates("quadkey")
     print(f"   {nt}: {u['pop'].sum() / pop_dep['pop_department'].sum():.1%}")
+
+print("\n6. Yearly: departments flagged low confidence (< 30 tests)")
+print(dep_y.pivot_table(index=["year", "quarters_in_year"], columns="net_type",
+                        values="low_confidence", aggfunc="sum"))

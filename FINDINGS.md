@@ -9,17 +9,21 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   at download time.
 - **Status:** Verified.
 
-### F2. Mobile has fewer tests than fixed
-- **Observation:** In the raw files (36 zoom-8 squares), fixed has 1.8 to 3.8
-  times more tests than mobile depending on the quarter. Example 2024 Q1:
-  14,241 fixed vs 3,788 mobile tests.
-- **Hypotheses to verify:** (1) Ookla mobile tiles keep only tests with
-  GPS-quality location, which may drop many mobile tests. (2) Tests made
-  over Wi-Fi from 4G home routers may be classified as "fixed", so part of
-  the "fixed" data may in fact measure the mobile network.
-- **Next action:** Check Ookla's documentation on how fixed and mobile tests
-  are classified and filtered.
-- **Status:** Open. Important for the article's methodology section.
+### F2. "Fixed" is Wi-Fi from phones, not fixed lines (resolved)
+- **Observation:** In the raw files, fixed has 1.8 to 3.8 times more tests
+  than mobile depending on the quarter (2024 Q1: 14,241 vs 3,788).
+- **Explanation (Ookla Open Data documentation):** Both layers contain only
+  tests "from mobile devices with GPS-quality location". The fixed layer
+  holds those with "a non-cellular connection type (e.g. WiFi, ethernet)";
+  the mobile layer those with a cellular connection.
+- **Implication:** "Fixed" means phones on Wi-Fi. In Cameroon this includes
+  Wi-Fi from 4G home routers and phone hotspots, so part of the "fixed" data
+  measures the mobile network. Desktop and laptop tests are not included.
+  The article must describe the layers as "Wi-Fi" and "cellular" rather than
+  "fixed broadband" and "mobile".
+- **Also:** The documentation does not state whether latency is round trip.
+  The Usable threshold (< 300 ms) assumes it is; state this assumption.
+- **Status:** Resolved.
 
 ### F3. Test volume grows strongly over the period
 - **Observation:** Raw tests per quarter grew from 14,241 to 32,687 for fixed
@@ -232,3 +236,93 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Next action:** Phase 2, round 4: quarterly gap, absolute and relative,
   with and without the 2026 heavy-tester quarters (F9).
 - **Status:** Open.
+
+### F21. Validation: all 20 checks pass (updated)
+- **Observation:** Full pipeline rebuilt from raw files with
+  `run_pipeline.py`; all 20 checks pass, including the yearly department
+  table (348 rows, tests conserved). Latency range 1–1,968 ms, 3 values
+  missing (F22). 244,390 of 297,600 tests in the 36 squares (82.1%) fall
+  inside Cameroon.
+- **Status:** Verified. Phase 1 dataset tagged v0.1-data.
+
+### F22. Three tiles with a failed latency measurement (updated)
+- **Observation:** 3 mobile tile rows report 0 ms idle latency, each with a
+  single test and a single device: Mfoundi 2025 Q2 and 2026 Q2,
+  Mefou-et-Afamba 2026 Q2. Their latency under load is 705–1,622 ms, which
+  contradicts a 0 ms idle latency.
+- **Conclusion:** Failed idle latency measurement, not on-site testing near a
+  server. Treated as missing (see METHODS_LOG). Impact: 3 of about 244,000
+  tests, i.e. about 0.001%.
+- **Status:** Resolved.
+
+### F23. Yearly pooling makes most departments usable, but not all
+- **Observation:** Departments with fewer than 30 tests per year: fixed
+  33 of 58 (2024), 24 (2025), 21 (2026 Q1–Q3); mobile 28, 20 and 19.
+  Reliable departments therefore rise from 25 to 37 (fixed) and from 30 to
+  39 (mobile) over the period.
+- **Implication:** Even pooled by year, about a third of departments remain
+  insufficiently measured in 2026. These are shown as "insufficient data"
+  and form part of the RQ3 result. The rise reflects growing test volume (F3).
+- **Status:** Verified.
+
+### F24. Revised thresholds: most measured tiles are Good or Usable
+- **Observation:** 2026 Q3, unweighted share of tiles by tier with revised
+  thresholds: fixed Good 60.8%, Usable 28.4%, Basic 8.2%, Poor 2.6%;
+  mobile Good 34.8%, Usable 48.7%, Basic 10.7%, Poor 5.9%.
+- **Comparison:** With the original thresholds, Basic was the largest tier
+  (24.4% fixed, 51.6% mobile, F13/F15). The change comes entirely from
+  latency, since speed thresholds are unchanged.
+- **Status:** Verified.
+
+## Phase 2, Round 1 – Representativeness (2026-11-30)
+
+### F25. Wi-Fi testing is about 100 times more frequent in the Littoral than in the North
+- **Observation (2026 Q3, tests per 1,000 people):** Wi-Fi: Littoral 3.44,
+  Centre 1.45, South-West 0.69, South 0.50, North-West 0.48, West 0.41,
+  Adamawa 0.16, East 0.15, Far North 0.04, North 0.03. Cellular: Littoral
+  0.50, Centre 0.31, West 0.17, East 0.15, South 0.15, Adamawa 0.11,
+  South-West 0.11, North 0.08, North-West 0.06, Far North 0.05.
+- **Interpretation:** About a 100-fold range for Wi-Fi and 10-fold for
+  cellular. Wi-Fi measurement follows where Wi-Fi access (home routers,
+  offices, hotspots) exists, which is concentrated in Douala and Yaoundé.
+- **Figure:** reports/figures/r1_tests_per_1000_region.png
+- **Status:** Verified.
+
+### F26. In seven of ten regions, under 10% of the population is measured on Wi-Fi
+- **Observation (2026 Q3, share of population in measured tiles):** Wi-Fi:
+  Littoral 61.7%, Centre 49.9%, South-West 14.4%, West 9.4%, South 8.8%,
+  North-West 6.6%, Adamawa 5.2%, East 4.8%, North 3.7%, Far North 2.1%.
+  Cellular: Littoral 47.7%, Centre 39.3%, Adamawa 11.7%, South-West 10.7%,
+  South 9.0%, West 8.7%, North 7.4%, East 7.1%, Far North 4.4%,
+  North-West 4.2%.
+- **Implication:** Outside Littoral and Centre, quality estimates describe a
+  small minority of residents. Results for those regions must always be
+  shown with the share measured.
+- **Status:** Verified.
+
+### F27. Testing is strongly concentrated; slight easing after 2024
+- **Observation (Gini of tests across departments, weighted by population):**
+  Wi-Fi 0.724 (2024), 0.696 (2025), 0.705 (2026 Q1–Q3); cellular 0.640,
+  0.579, 0.582. Share of tests from the 10% of people in the most-tested
+  departments: Wi-Fi 47.7%, 40.8%, 44.3%; cellular 36.4%, 36.8%, 30.8%.
+- **Interpretation:** Testing spread somewhat between 2024 and 2025, then
+  stabilised. Cellular is less concentrated than Wi-Fi every year.
+- **Caveat:** Computed across departments, so it is a lower bound: testing
+  is also concentrated within departments.
+- **Figure:** reports/figures/r1_concentration_curve.png
+- **Status:** Verified.
+
+### F28. Density explains little of who is measured, beyond the two metropolises
+- **Observation (2025, 58 departments):** Spearman correlation between
+  population density and share of population measured: Wi-Fi 0.20,
+  cellular 0.24, below the ~0.26 needed for significance at 5% with n = 58.
+  Wouri and Mfoundi (densities above 3,000 per km²) are measured at about
+  87–90%; the other 56 departments range from 0% to 52% with no clear link
+  to density, and several departments of 100–300 people per km² have almost
+  no one measured.
+- **Interpretation:** Measurement depends on factors other than density:
+  presence of a regional town, network deployment, local conditions
+  (e.g. insecurity in the North-West, F7).
+- **Next action:** List dense but unmeasured departments.
+- **Figure:** reports/figures/r1_density_vs_measured.png
+- **Status:** Verified; causes open.
