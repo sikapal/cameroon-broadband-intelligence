@@ -326,3 +326,52 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Next action:** List dense but unmeasured departments.
 - **Figure:** reports/figures/r1_density_vs_measured.png
 - **Status:** Verified; causes open.
+
+## Phase 2, Round 2 – Overall picture (2026-11-30)
+
+*Hypotheses for Rounds 1 and 2 were not written before analysis.*
+
+### F29. Typical quality, 2025: similar download, cellular uploads twice as fast
+- **Observation (tiles with ≥ 5 tests, weighted by tests; p10 / median / p90):**
+  download Wi-Fi 7.0 / 27.7 / 69.5 Mbps, cellular 8.2 / 28.3 / 51.9;
+  upload Wi-Fi 3.1 / 7.9 / 15.5, cellular 5.8 / 16.9 / 33.6;
+  idle latency Wi-Fi 41 / 81 / 170 ms, cellular 41 / 110 / 197 ms.
+- **Note:** 90% of tests are below 197 ms idle latency, so the 300 ms Usable
+  threshold rarely binds. A separate group of cellular tiles sits below
+  1 Mbps download (about 0.3–0.6 Mbps), probably 3G/2G-only areas.
+- **Caveat:** Distributions of tile averages, not of individual tests.
+- **Figure:** reports/figures/r2_distributions_2025.png
+- **Status:** Verified.
+
+### F30. In the same place, cellular is at least as good as Wi-Fi
+- **Observation:** 1,507 tile-quarters (523 tiles) with ≥ 5 tests on both
+  layers. Wi-Fi minus cellular, median: download −4.5 Mbps (Wi-Fi faster
+  in 41% of pairs), upload −8.4 Mbps (Wi-Fi faster in 20%), idle latency
+  +2.0 ms (Wi-Fi lower in 49%).
+- **Interpretation:** Consistent with F2: Wi-Fi tests often go through 4G
+  home routers or hotspots, adding a shared link and a weaker uplink.
+- **Caveat:** Paired tiles are mostly urban, where both layers are tested.
+- **Status:** Verified.
+
+### F31. Latency under load is extreme on cellular
+- **Observation (national, test-weighted):** cellular latency under load
+  (download phase) 1,190–1,874 ms per quarter, 12.2 to 19.7 times idle
+  latency. Wi-Fi 548–1,241 ms, 3.9 to 8.5 times idle latency, falling from
+  1,241 ms (2024 Q4) to 548–588 ms (2026).
+- **Interpretation:** Strong sign of congestion or oversized buffers
+  (bufferbloat): responsiveness collapses when the connection is busy.
+- **Implication:** Tiers use idle latency, so they likely overstate the real
+  experience. Proposed: a third tier scenario using latency under load
+  (Phase 3).
+- **Figure:** reports/figures/r2_national_trends.png
+- **Status:** Verified; causes to discuss in Round 4.
+
+### F32. National trends: download flat, Wi-Fi upload and latency improve
+- **Observation (2024 Q1 → 2026 Q3):** cellular download 29–31 Mbps from
+  2024 Q2 (thin quarters excluded: 2024 Q1 18.6, 2026 Q2 24.9); cellular
+  upload 16.9 → 16.3 Mbps (from 2024 Q2). Wi-Fi upload 7.7 → 11.3 Mbps
+  (+47%); Wi-Fi download dipped to 27.5 (2024 Q4), peaked at 43.9
+  (2026 Q1), then 34.9.
+- **Interpretation:** The Wi-Fi download peak coincides with the Mfoundi
+  heavy-tester quarters (F9) and is not a clear trend.
+- **Status:** Verified.
