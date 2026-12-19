@@ -81,3 +81,10 @@
 2. Partly supported: 10 features give silhouette 0.20–0.22 (not supported);
    3 principal components give k = 3 with silhouette 0.344 and stability
    0.735 (F52).
+
+
+3. Not supported: only Mvila is robust (92%); Lom-et-Djérem 42%,
+   Menoua 34%, Vina 17% (F54, F56).
+4. Supported: 5 of 5 in North-West, South-West or Far North (F57).
+5. Supported: 1 department changed (F56).   
+6. Supported: Ward and K-means identical (ARI = 1.000) (F53).

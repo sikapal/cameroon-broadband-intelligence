@@ -666,3 +666,35 @@ excludes zero.*
 - **Figures:** reports/figures/p3_profile_map_pca_2025.png,
   p3_dendrogram_pca_2025.png
 - **Status:** Verified. Phase 3 hypothesis 6 supported.
+
+## Phase 3, Step 3.5 – "Measure first" priorities (2026-12-19)
+
+*28 departments not reliable on both layers; 4 components as percentile
+ranks; 1,000 Dirichlet weightings.*
+
+### F57. The "measure first" list is concentrated in the North-West
+- **Observation (share of rankings in the top 10):** robust (≥ 80%): Bui
+  100%, Donga-Mantung 100%, Ngo-Ketunjia 100%, Momo 98%, Menchum 84%, all
+  in the North-West, total population 1.57 million. Likely (50–80%):
+  Lebialem 75% (South-West), Mayo-Tsanaga 74% (Far North), Mayo-Banyo 65%
+  (Adamawa), Kupe-Manenguba 58% (South-West), total 1.95 million.
+- **Measurement in the robust departments (2025):** 0–5 Wi-Fi tests and 0–2
+  cellular tests each; under 1.2% of population measured on either layer.
+  Ngo-Ketunjia and Menchum have no tests on either layer.
+- **Top 5 by top-5 frequency:** Bui 94%, Ngo-Ketunjia 92%, Donga-Mantung 85%
+  (North-West), Lebialem 51% (South-West), Mayo-Tsanaga 48% (Far North).
+- **Figure:** reports/figures/p3_measure_first_2025.png
+- **Status:** Verified. Phase 3 hypothesis 4 supported (5 of 5).
+
+### F58. About 3.5 million people in priority areas have unknown quality
+- **Observation:** the 9 robust or likely departments hold about 3.52 million
+  people. 7 of the 9 are in the North-West, South-West or Far North,
+  consistent with F7 and F28.
+- **Largest single gap:** Mayo-Tsanaga, 1.31 million people, 299 per km²,
+  no Wi-Fi test in 2025; ranked "likely" only because its cellular layer is
+  reliable (83 tests, 4.2% of population measured).
+- **Practical note for the discussion:** field measurement may face security
+  and access constraints in these regions; alternatives include operator
+  network data shared with the regulator, or measurement apps distributed
+  through local partners. Wording: "unmeasured", not "unconnected".
+- **Status:** Verified.

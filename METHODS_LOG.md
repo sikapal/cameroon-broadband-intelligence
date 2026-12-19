@@ -229,3 +229,59 @@
 - **Check:** demand measured by devices per 1,000 instead of tests per 1,000.
 - **Reason:** results do not rest on one arbitrary weighting; percentile
   ranks prevent any component from dominating through its units.
+
+  ## Phase 3, Step 3.4 – "Upgrade quality" priorities (2026-12-19)
+
+*30 departments reliable on both layers; 5 components as percentile ranks;
+3 tier scenarios × 1,000 Dirichlet weightings = 3,000 rankings.*
+
+### F54. Three robust "upgrade quality" priorities, two outside the metropolises
+- **Observation (share of rankings in the top 10):** robust (≥ 80%): Mvila
+  92% (Ebolowa), Mezam 89% (Bamenda), Wouri 87% (Douala). Likely (50–80%):
+  Noun 80% (just below the threshold), Ndé 65%, Moungo 65%, Fako 60% (Buea),
+  Mfoundi 58% (Yaoundé). Next: Lekié 49%, Lom-et-Djérem 42%, Mayo-Danay
+  40%, Menoua 34%, Mifi 34%.
+- **Interpretation:** Five of the eight departments at ≥ 50% contain a
+  regional capital. Outside the metropolises, Mvila and Mezam are robust
+  priorities, with Noun at the threshold.
+- **Profiles:** sparse, fragile under load (Mvila, Noun, Ndé); secondary
+  urban hubs (Mezam, Fako); metropolises (Wouri, Mfoundi); cellular-
+  dependent (Moungo).
+- **Figure:** reports/figures/p3_upgrade_priorities_2025.png
+- **Status:** Verified.
+
+### F55. The composite ranking is robust to the latency thresholds
+- **Observation:** Spearman correlation between equal-weight rankings:
+  main–original 0.81, main–loaded 0.79, original–loaded 0.86. Six
+  departments are in the equal-weight top 10 in all three scenarios: Fako,
+  Mezam, Moungo, Mvila, Noun, Wouri.
+- **Comparison:** quality-only department rankings correlate at 0.12–0.53
+  across thresholds (F37).
+- **Interpretation:** Demand, people affected and congestion do not depend
+  on the thresholds and stabilise the ranking. Answers the robustness part
+  of RQ4.
+- **Status:** Verified.
+
+### F56. The score favours well-measured places; thinly measured weak areas rank lower
+- **Observation:** Of the four double-quadrant departments (F45), only Mvila
+  is robust (92%); Lom-et-Djérem 42% (70% main, 16% loaded), Menoua 34%,
+  Vina 17%. Departments of the "cellular-dependent, weakest quality" profile
+  rarely reach the top 10 (Moungo 65%, Mayo-Danay 40%, Menoua 34%).
+- **Interpretation:** Demand and people affected are measured quantities, so
+  departments with poor quality but few tests and few measured people rank
+  lower. This reflects thin measurement, not good service; these areas are
+  addressed by the "measure first" list.
+- **Check (heavy testers, F9):** with devices per 1,000 instead of tests,
+  the top 10 changes by one department (Lom-et-Djérem out, Mayo-Danay in).
+- **Status:** Verified. Phase 3 hypothesis 3 not supported (1 of 4);
+  hypothesis 5 supported.
+
+## 2026-12-19 – "Measure first" priority score
+- **Scope:** 28 departments not reliable on both layers in 2025.
+- **Components:** unmeasured population (mean of layers), density,
+  measurement deficit (100 − share measured, mean of layers), number of
+  unreliable layers; percentile ranks among the 28.
+- **Robustness:** 1,000 Dirichlet(1, 1, 1, 1) weightings (seed 42). Robust =
+  top 10 in ≥ 80% of rankings; top-5 frequency also reported.
+- **Reason:** identifies where field measurement (drive tests, operator data)
+  would cover the most people most efficiently. Quality is not used.
