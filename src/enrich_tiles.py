@@ -68,6 +68,12 @@ print(f"Latency set to missing (0 ms): {int(bad_lat.sum())} tile rows, "
 tiles["tier"] = assign_tier(tiles, config["tiers"]["main"])
 tiles["tier_original"] = assign_tier(tiles, config["tiers"]["original"])
 
+loaded_col = config["tiers"]["loaded"]["latency_column"]
+tiles["tier_loaded"] = assign_tier(tiles, config["tiers"]["main"], loaded_col)
+n_missing = int(tiles[loaded_col].isna().sum())
+print(f"Loaded-latency tier: {n_missing} tile rows without latency under load "
+      f"({n_missing / len(tiles):.1%}), classified Basic or Poor")
+
 # 7. Tile reliability flag
 tiles["low_confidence_tile"] = tiles["tests"] < config["reliability"]["min_tests_tile"]
 

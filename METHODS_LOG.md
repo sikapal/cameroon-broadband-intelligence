@@ -190,3 +190,14 @@
   reported as insufficient data, itself a result for RQ3.
 - **Alternative rejected:** Quarterly department results (mostly unreliable);
   whole-period pooling only (hides change over time).
+
+  ## 2026-11-30 – Loaded-latency tier scenario
+- **Decision:** A third tier scenario applies the main thresholds (Good
+  < 100 ms, Usable < 300 ms) to latency under load (download phase,
+  avg_lat_down_ms) instead of idle latency. Missing loaded latency cannot
+  reach Good or Usable.
+- **Reason:** Cellular latency under load is 12–20 times idle latency (F31),
+  so idle-latency tiers describe an unloaded connection. The application
+  requirement is the same whether the connection is busy or not.
+- **Use:** Stress scenario, reported alongside the main and original
+  scenarios, and used in the robustness test of the RQ4 ranking.

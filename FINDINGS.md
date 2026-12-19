@@ -88,6 +88,7 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   with tests per 1,000 people in other regions before any claim.
 - **Wording rule:** "Unmeasured", not "unconnected".
 - **Status:** Pattern verified; cause open.
+  The same pattern extends to Lebialem (South-West); see F28.
 
 ### F8. The measured area is a tiny fraction of the territory
 - **Observation:** Each tile covers about 0.37 km². At most 1,702 fixed tiles
@@ -312,20 +313,29 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
 - **Figure:** reports/figures/r1_concentration_curve.png
 - **Status:** Verified.
 
-### F28. Density explains little of who is measured, beyond the two metropolises
+### F28. Density explains little of who is measured; two other factors stand out (updated)
 - **Observation (2025, 58 departments):** Spearman correlation between
-  population density and share of population measured: Wi-Fi 0.20,
-  cellular 0.24, below the ~0.26 needed for significance at 5% with n = 58.
-  Wouri and Mfoundi (densities above 3,000 per km²) are measured at about
-  87–90%; the other 56 departments range from 0% to 52% with no clear link
-  to density, and several departments of 100–300 people per km² have almost
-  no one measured.
-- **Interpretation:** Measurement depends on factors other than density:
-  presence of a regional town, network deployment, local conditions
-  (e.g. insecurity in the North-West, F7).
-- **Next action:** List dense but unmeasured departments.
+  population density and share measured: Wi-Fi 0.20, cellular 0.24, below
+  the ~0.26 needed for significance at 5% with n = 58. Wouri and Mfoundi are
+  measured at about 87–90%; the other 56 range from 0% to 52%.
+- **Dense but unmeasured (density ≥ 100/km², under 2% measured; 26
+  departments have density ≥ 100/km²):**
+  - Cellular: 5 departments, 1.27 million people, all in the North-West
+    and South-West: Boyo, Bui, Momo, Ngo-Ketunjia (North-West) and
+    Lebialem (South-West), with 0–2 cellular tests each in 2025. Lebialem
+    has no test on either layer.
+  - Wi-Fi: 10 departments, 5.19 million people: the same five, plus
+    Mayo-Danay, Mayo-Kani, Mayo-Tsanaga (Far North), Mayo-Louti (North) and
+    Hauts-Plateaux (West). Mayo-Tsanaga: 1.31 million people, 299 per km²,
+    no Wi-Fi test in 2025.
+- **Interpretation:** Two factors beyond density. (1) North: few Wi-Fi access
+  points, consistent with F47. (2) North-West and South-West: almost no
+  testing on either layer in dense areas, consistent with F7; the
+  insecurity in these regions since 2016–2017 is a plausible factor, to
+  support with sources before any claim.
+- **Wording rule:** "Unmeasured", not "unconnected".
 - **Figure:** reports/figures/r1_density_vs_measured.png
-- **Status:** Verified; causes open.
+- **Status:** Verified (pattern); causes to support with sources.
 
 ## Phase 2, Round 2 – Overall picture (2026-11-30)
 
@@ -374,4 +384,227 @@ WorldPop vs UN: 29,499,946 against 29,879,337, so WorldPop is 1.3% lower.That's 
   (2026 Q1), then 34.9.
 - **Interpretation:** The Wi-Fi download peak coincides with the Mfoundi
   heavy-tester quarters (F9) and is not a clear trend.
+- **Status:** Verified.
+
+## Phase 2, Round 3 – Gaps, RQ1 (2026-11-30)
+
+### F33. About one in four people live where Usable internet is confirmed
+- **Observation (yearly pooled, share of total population measured AND at
+  Usable or better):** Wi-Fi 21.4% (2024), 25.5% (2025), 25.5% (2026 Q1–Q3);
+  cellular 22.2%, 27.5%, 26.5%. In 2025: 7.5 million people (Wi-Fi) and
+  8.1 million (cellular) out of 29.5 million. Share measured in 2025:
+  28.0% (Wi-Fi), 30.4% (cellular); Usable or better among measured people:
+  91.2% and 90.5%.
+- **Interpretation:** Core RQ1 result. A lower bound: unmeasured people may
+  also have Usable service; their quality is simply unknown.
+- **Status:** Verified.
+
+### F34. Outside Littoral and Centre, at most 18% of people have confirmed Usable internet
+- **Observation (2025, known-usable share of total population):** Wi-Fi:
+  Littoral 65.6%, Centre 55.8%, South-West 18.0%, South 16.7%, West 9.7%,
+  North-West 9.0%, North 6.1%, Adamawa 5.8%, East 5.6%, Far North 2.6%.
+  Cellular: Littoral 67.1%, Centre 54.0%, South-West 16.0%, North 14.4%,
+  South 14.2%, West 10.7%, East 10.2%, Far North 9.7%, Adamawa 9.1%,
+  North-West 4.4%. Usable or better among measured people: 74.1–96.5%
+  (Wi-Fi) and 75.3–94.9% (cellular) in every region.
+- **Interpretation:** Regional differences come mostly from how many people
+  are measured, not from the quality of those measured.
+- **Figure:** reports/figures/r3_regions_known_usable_2025.png
+- **Status:** Verified.
+
+### F35. Weak departments are scattered, not a regional block
+- **Observation (2025, reliable departments):** Wi-Fi: 11 of 34 below 80%
+  Usable or better. Lowest: Mayo-Danay 16.9%, Noun 43.4%, Haut-Nyong 52.1%,
+  Moungo 58.6%, Vina 68.7%, Diamaré 73.3%, Ndé 74.3%, Bamboutos 74.5%,
+  Lom-et-Djérem 75.3%, Menoua 76.1%. Cellular: 7 of 38 below 80%. Lowest:
+  Mayo-Tsanaga 72.1%, Dja-et-Lobo 73.9%, Koung-Khi 76.5%, Mezam 77.2%,
+  Nyong-et-So'o 78.6%, Mbam-et-Inoubou 79.3%, Bénoué 79.9%.
+- **Notable:** Mayo-Danay (Wi-Fi): 3.0 Mbps download, 206 ms latency, 83.1%
+  Basic, but only 36 tests and 0.5% of population measured.
+- **Interpretation:** The West has 4 of the 10 weakest Wi-Fi departments. Low
+  quality is local, not concentrated in the North and East.
+- **Figure:** reports/figures/r3_map_usable_2025.png
+- **Status:** Verified.
+
+### F36. Average speed hides people in Poor tiles
+- **Observation:** Noun (Wi-Fi, 2025) has a test-weighted average download of
+  126.5 Mbps, yet 31.1% of its measured population is in Poor tiles. Moungo:
+  29.1 Mbps average, 12.6% Poor.
+- **Implication:** A few fast tiles can lift a department's average while
+  many people live in slow ones. Results are reported as population shares
+  by tier, not only as averages.
+- **Status:** Verified.
+
+### F37. Department rankings depend heavily on the latency thresholds
+- **Observation (2025, reliable departments):** Spearman correlation between
+  department rankings under revised vs original thresholds: Wi-Fi 0.53,
+  cellular 0.12. Median Usable or better: Wi-Fi 84.7% (revised) vs 48.2%
+  (original); cellular 85.8% vs 41.1%.
+- **Implication for RQ4:** A prioritisation score built on one threshold set
+  could select different departments under another. Phase 3 must test
+  robustness across threshold scenarios and report it.
+- **Status:** Verified.
+
+### F38. Cellular is not more often Poor than Wi-Fi
+- **Observation:** Of 30 departments reliable on both layers in 2025, the
+  cellular Poor share exceeds Wi-Fi's in 11.
+- **Interpretation:** The slow cellular cluster (F29) does not dominate at
+  department level.
+- **Status:** Verified.
+
+## Phase 2, Round 4 – Change, RQ2 (2026-11-30)
+
+*Method: 95% bootstrap intervals, 1,000 resamples of tiles (seed 42);
+trend = linear slope of the gap per year. "Significant" = interval
+excludes zero.*
+
+### F39. The cellular quality gap is closing; the Wi-Fi gap is stable
+- **Observation (Usable or better, metropolises minus rest, revised
+  thresholds):** cellular 14.7 points (2024 Q1) to 2.5 (2026 Q3), slope
+  −3.97 points/year (95% interval −6.34 to −1.50); without the F9 spike
+  quarters −3.92 (−6.89 to −0.66). Wi-Fi 7.0 to 8.9 points, slope −1.17
+  (−3.44 to +0.98), not significant; gap between 0.4 and 10.9 points in
+  every quarter.
+- **Sensitivity:** same conclusions with the original thresholds (cellular
+  −9.81 points/year, significant; Wi-Fi −0.80, not significant).
+- **Open question:** levelling up (rest improving) or levelling down
+  (metropolises worsening)?
+- **Figure:** reports/figures/r4_gap_metro_vs_rest.png
+- **Status:** Verified; direction to check.
+
+### F40. The Wi-Fi latency improvement benefited the rest of the country most
+- **Observation (idle latency, metropolises minus rest):** Wi-Fi −45.9 ms
+  (2024 Q1) to +3.0 ms (2026 Q3), slope +22.2 ms/year (17.1 to 28.2).
+  Cellular −29.2 to −14.9 ms, slope +10.0 ms/year (2.9 to 17.4), still
+  significant without F9 spikes (0.3 to 21.1).
+- **Interpretation:** Wi-Fi: the rest caught up with the metropolises,
+  consistent with a national factor (regional backbone, caching) rather
+  than a test server in Douala or Yaoundé (see F17). Cellular: partly
+  metropolitan latency rising (Littoral, F17).
+- **Status:** Verified; causes open.
+
+### F41. Download gap trends are not robust
+- **Observation:** Wi-Fi download gap ranges from +4.0 to −21.6 Mbps across
+  quarters (slope −3.27 Mbps/year, −6.49 to −0.33). Cellular slope −4.05
+  (−6.13 to −1.53) becomes −1.30 (−3.27 to +0.58), not significant,
+  without the F9 spike quarters.
+- **Interpretation:** The rest of the country often has faster average
+  download than the metropolises on Wi-Fi. The cellular trend is driven by
+  heavy-tester quarters, confirming the need for that robustness check.
+- **Status:** Verified.
+
+### F42. The measurement gap widens in points but narrows in ratio
+- **Observation (share of population measured, metropolises vs rest):**
+  Wi-Fi 54.3% vs 3.0% (2024 Q1) to 77.3% vs 7.0% (2026 Q3): gap 51.3 →
+  70.3 points, ratio 18.1× → 11.0×. Cellular 42.9% vs 2.9% to 61.1% vs
+  7.3%: gap 40.0 → 53.8 points, ratio 14.8× → 8.4×.
+- **Interpretation:** The rest more than doubled its measured share, but the
+  metropolises gained more points. Both views are reported.
+- **Figure:** reports/figures/r4_measurement_and_congestion.png
+- **Status:** Verified.
+
+### F43. Congestion signature is nationwide, not metropolitan
+- **Observation (latency under load ÷ idle latency):** cellular 12.1–20.8 in
+  the metropolises and 12.3–17.6 in the rest; nearly identical since
+  2025 Q2 (2026 Q3: 14.7 vs 14.5). Metropolises higher only in 2024 Q1,
+  2024 Q3 and 2025 Q1. Wi-Fi 4.1 → 8.4 (metropolises) and 3.0 → 8.7 (rest),
+  rising in both as idle latency fell faster than loaded latency.
+- **Interpretation:** If dense urban cells caused the congestion, the ratio
+  would be higher in the metropolises. A uniform ratio suggests oversized
+  buffers (bufferbloat) in equipment common to the whole network (modems,
+  routers, gateways, core) rather than local cell load. Hypothesis to
+  discuss, not a conclusion.
+- **Status:** Verified (pattern); cause open.
+
+## Phase 2, Round 5 – Demand and quality (2026-11-30)
+
+### F44. The cellular gap closed mainly by levelling up
+- **Observation (cellular, Usable or better among measured people):**
+  metropolises 82.4% (2024 Q1) → 93.5% (2025 Q1) → 85.3% (2026 Q3);
+  rest 67.7% → 84.2% → 82.8%. Over the period: rest +15.1 points,
+  metropolises +2.9. Since 2025 Q1: metropolises −8.2, rest −1.4.
+  Wi-Fi: metropolises 79.8% → 93.2% (+13.4), rest 72.7% → 84.3% (+11.6).
+- **Interpretation:** The narrowing cellular gap (F39) comes mostly from the
+  rest of the country improving, with a recent decline in the metropolises
+  (consistent with rising cellular latency in Douala, F17).
+- **Status:** Verified.
+
+### F45. Regional capitals combine high demand with below-median quality
+- **Observation (2025, reliable departments, above-median tests per 1,000
+  and below-median Usable+ share, excluding metropolises):** Wi-Fi (8):
+  Dja-et-Lobo, Lekié, Lom-et-Djérem, Menoua, Mvila, Ndé, Sanaga-Maritime,
+  Vina. Cellular (10): Bénoué, Diamaré, Fako, Koung-Khi, Lom-et-Djérem,
+  Menoua, Mifi, Mvila, Noun, Vina. On both layers: Lom-et-Djérem, Menoua,
+  Mvila, Vina.
+- **Interpretation:** 7 of the 8 regional capitals outside Douala and Yaoundé
+  are in departments in this quadrant on at least one layer (Ngaoundéré,
+  Bertoua, Ebolowa, Bafoussam, Garoua, Maroua, Buea); only Bamenda (Mezam)
+  is not. Secondary cities have the demand but not yet the quality.
+- **Caveat:** "Low" is relative to the median (Wi-Fi ~85%, cellular ~86%);
+  these departments are mostly at 75–85% Usable or better.
+- **Correlation:** demand vs quality, Spearman ρ = 0.16 (Wi-Fi), −0.01
+  (cellular).
+- **Figure:** reports/figures/r5_demand_vs_quality_2025.png
+- **Status:** Verified. Key input for RQ4.
+
+### F46. Highest load ratios in rural Far North departments
+- **Observation (2025, reliable departments, latency under load ÷ idle):**
+  cellular: Mayo-Tsanaga 27.1 (2,425 ms under load), Noun 24.7,
+  Logone-et-Chari 23.0 (2,569 ms), Lekié 22.7, Mayo-Kani 22.6, Ndé 20.6,
+  Nyong-et-Kellé 20.2, Sanaga-Maritime 20.1. Wi-Fi: Mayo-Sava 14.9,
+  Ndé 13.6, Boyo 12.3. No link with population (ρ = 0.01 cellular,
+  −0.13 Wi-Fi).
+- **Interpretation:** Nuances F43: group averages are equal, but some rural
+  departments show much stronger congestion signatures, possibly from thin
+  backhaul (microwave or satellite links). Hypothesis only.
+- **Caveat:** Few tests in these departments (46–421).
+- **Status:** Verified (pattern); cause open.
+
+### F47. Wi-Fi availability follows a north–south divide
+- **Observation (2025, Wi-Fi tests per cellular test):** Far North 0.18,
+  North 0.49, Adamawa 0.73, East 1.52, West 1.95, South 3.03, Littoral 3.40,
+  Centre 3.92, South-West 4.78, North-West 11.77.
+- **Interpretation:** Since "fixed" means phones on Wi-Fi (F2), a low ratio
+  indicates few Wi-Fi access points, hence scarce home and business
+  broadband: the North is the clearest case for fibre or fixed wireless.
+- **Anomaly:** North-West is almost all Wi-Fi (2,484 Wi-Fi vs 211 cellular
+  tests), mainly from Mezam. Cause unknown; not to be interpreted without
+  sources.
+- **Status:** Verified (pattern).
+
+### F48. The unknown is about 35 times larger than the visible quality problem
+- **Observation (2025, millions of people):** metropolises: population 6.56;
+  measured 5.91 (Wi-Fi) / 5.71 (cellular); measured below Usable 0.39 /
+  0.30; unmeasured 0.65 / 0.85. Rest: population 22.92; measured 2.33 /
+  3.26; below Usable 0.34 / 0.55; unmeasured 20.59 / 19.66.
+- **Interpretation:** Outside the metropolises, 86–90% of people are
+  unmeasured (19.7–20.6 million), against 0.3–0.6 million measured people
+  below Usable. Better measurement is the first need, before quality
+  rankings can be trusted.
+- **Status:** Verified.
+
+## Phase 3, Step 3.1 – Loaded-latency scenario (2026-11-30)
+
+### F49. Under load, almost no cellular user reaches Usable responsiveness
+- **Observation (national, Usable or better among measured people, main
+  thresholds applied to latency under load):** cellular 1.7–2.1% in every
+  quarter of 2025, 1.7–11.0% over the whole period, 5.0% in 2026 Q3.
+  Wi-Fi 4.1% (2024 Q1) → 34.0% (2026 Q3), peak 37.3% (2026 Q1). For
+  comparison, 2026 Q3: main scenario 91.1% (Wi-Fi) and 84.6% (cellular);
+  original thresholds 74.7% and 41.4%.
+- **Metropolises vs rest, 2026 Q3:** Wi-Fi 32.2% vs 39.9%; cellular 4.7% vs
+  5.8%. No urban advantage under load.
+- **Data:** 463 tile rows (1.7%) without latency under load, classified Basic
+  or Poor.
+- **Caveat:** Ookla's latency under load is measured while its own test
+  saturates the connection, a worst case. This scenario is a lower bound on
+  the busy-connection experience, not a typical value.
+- **Status:** Verified. Phase 3 hypothesis 1 supported.
+
+### F50. Three scenarios, three very different pictures
+- **Observation (cellular, 2025 quarters):** Usable or better among measured
+  people about 86% (idle latency, main), 32–41% (idle latency, original),
+  about 2% (loaded latency).
+- **Implication:** The RQ4 ranking must be tested across all three
+  scenarios; a department ranked high in all three is a robust priority.
 - **Status:** Verified.

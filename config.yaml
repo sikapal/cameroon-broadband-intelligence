@@ -19,6 +19,8 @@ tiers:            # Mbps and ms (latency is round trip)
     good:   {down: 10, up: 3, latency: 50}
     usable: {down: 3,  up: 1, latency: 100}
     basic:  {down: 1}
+  loaded:         # scenario: main thresholds applied to latency under load
+    latency_column: avg_lat_down_ms
 
 paths:
   raw: data/raw

@@ -45,8 +45,9 @@ def aggregate(df, keys):
         d[f"pop_{k}"] = d["pop"].where(d["tier"] == k, 0)
         sums.append(f"pop_{k}")
     d["pop_up_orig"] = d["pop"].where(d["tier_original"].isin(["good", "usable"]), 0)
+    d["pop_up_loaded"] = d["pop"].where(d["tier_loaded"].isin(["good", "usable"]), 0)
     d["tiles"] = 1
-    sums += ["pop_up_orig", "tiles"]
+    sums += ["pop_up_orig", "pop_up_loaded", "tiles"]
 
     out = d.groupby(keys + TIME, as_index=False)[sums].sum()
     for c in SPEED:
@@ -56,6 +57,7 @@ def aggregate(df, keys):
         out[f"pct_{k}"] = out[f"pop_{k}"] / pm * 100
     out["pct_usable_plus"] = out["pct_good"] + out["pct_usable"]
     out["pct_usable_plus_original"] = out["pop_up_orig"] / pm * 100
+    out["pct_usable_plus_loaded"] = out["pop_up_loaded"] / pm * 100
     out = out.rename(columns={"pop": "pop_measured"})
     helper = [c for c in out.columns
               if c.endswith(("_x", "_n")) or (c.startswith("pop_") and c != "pop_measured")]
@@ -106,6 +108,7 @@ def pool_by_year(df):
     out = out.drop(columns=[c for c in out.columns if c.endswith(("_x", "_n"))])
     out["tier"] = assign_tier(out, config["tiers"]["main"])
     out["tier_original"] = assign_tier(out, config["tiers"]["original"])
+    out["tier_loaded"] = assign_tier(out, config["tiers"]["main"], config["tiers"]["loaded"]["latency_column"])
     out["quarter"] = 0        # 0 = whole year (or year to date)
     return out
 
@@ -165,7 +168,7 @@ print("Saved 5 tables to data/processed/\n")
 # Summaries for FINDINGS.md
 pd.set_option("display.width", 200)
 cols = ["net_type", "year", "quarter", "tests", "share_pop_measured", "download_mbps",
-        "avg_lat_ms", "pct_usable_plus", "pct_usable_plus_original"]
+        "avg_lat_ms", "pct_usable_plus", "pct_usable_plus_original" , "pct_usable_plus_loaded"]
 
 print("1. National, all quarters")
 print(nat[cols].round(1).to_string(index=False), "\n")
