@@ -22,6 +22,7 @@ STEPS = [
     "clip_and_join.py",
     "enrich_tiles.py",
     "aggregate.py",
+    "build_features.py"
     "validate.py",
 ]
 
