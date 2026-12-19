@@ -213,3 +213,19 @@
   Limiting to one declared alternative avoids searching for a favourable
   result.
 - **Note:** The priority lists (Steps 3.4–3.5) do not depend on the clustering.
+
+## 2026-12-19 – "Upgrade quality" priority score
+- **Scope:** 30 departments reliable on both layers in 2025 (metropolises
+  included and flagged).
+- **Components:** quality gap (100 − Usable+, mean of layers); measured
+  people below Usable (mean of layers); demand (tests per 1,000, mean of
+  layers); worsening (fall in Usable+ since 2024, main scenario, 0 if 2024
+  unreliable); congestion (cellular load ratio). Each converted to a
+  percentile rank among the 30 departments.
+- **Score:** weighted sum of the five ranks.
+- **Robustness:** 3 tier scenarios × 1,000 weight vectors drawn from a
+  uniform Dirichlet(1, 1, 1, 1, 1) (seed 42) = 3,000 rankings. Robust
+  priority = top 10 in ≥ 80% of rankings; likely = 50–80%.
+- **Check:** demand measured by devices per 1,000 instead of tests per 1,000.
+- **Reason:** results do not rest on one arbitrary weighting; percentile
+  ranks prevent any component from dominating through its units.
