@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cameroon Broadband Intelligence</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1 data-i18n="title"></h1>
+      <p class="subtitle" data-i18n="subtitle"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="facts" data-i18n="tab_facts"></button>
+    <button type="button" role="tab" data-tab="map" data-i18n="tab_map"></button>
+    <button type="button" role="tab" data-tab="trends" data-i18n="tab_trends"></button>
+    <button type="button" role="tab" data-tab="priorities" data-i18n="tab_priorities"></button>
+    <button type="button" role="tab" data-tab="method" data-i18n="tab_method"></button>
+  </nav>
+
+  <main>
+    <section id="facts" class="panel" role="tabpanel">
+      <h2 data-i18n="facts_title"></h2>
+      <div class="cards">
+        <article class="card">
+          <div class="value" id="kpi-known"></div>
+          <div class="detail" id="kpi-known-detail"></div>
+          <p class="label" data-i18n="kpi_known"></p>
+        </article>
+        <article class="card">
+          <div class="value" id="kpi-unmeasured"></div>
+          <p class="label" data-i18n="kpi_unmeasured"></p>
+        </article>
+        <article class="card">
+          <div class="value" id="kpi-usable"></div>
+          <div class="detail" id="kpi-usable-detail"></div>
+          <p class="label" data-i18n="kpi_usable"></p>
+        </article>
+        <article class="card">
+          <div class="value" id="kpi-gap"></div>
+          <p class="label" data-i18n="kpi_gap"></p>
+        </article>
+      </div>
+      <p class="message" data-i18n="facts_message"></p>
+      <p class="note" data-i18n="facts_note"></p>
+    </section>
+
+    <section id="map" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+    <section id="trends" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+    <section id="priorities" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+    <section id="method" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+
+    <p id="load-error" class="error" hidden></p>
+  </main>
+
+  <footer>
+    <p id="citation"></p>
+    <p data-i18n="license"></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
