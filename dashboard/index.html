@@ -54,7 +54,39 @@
       <p class="note" data-i18n="facts_note"></p>
     </section>
 
-    <section id="map" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+       <section id="map" class="panel" role="tabpanel" hidden>
+      <h2 data-i18n="map_title"></h2>
+      <div class="controls">
+        <label><span data-i18n="ctl_indicator"></span>
+          <select id="ctl-indicator">
+            <option value="known" data-i18n="ind_known"></option>
+            <option value="measured" data-i18n="ind_measured"></option>
+            <option value="usable" data-i18n="ind_usable"></option>
+          </select>
+        </label>
+        <label><span data-i18n="ctl_layer"></span>
+          <select id="ctl-layer">
+            <option value="wifi" data-i18n="layer_wifi_full"></option>
+            <option value="cell" data-i18n="layer_cell_full"></option>
+          </select>
+        </label>
+        <label><span data-i18n="ctl_year"></span>
+          <select id="ctl-year"></select>
+        </label>
+        <label><span data-i18n="ctl_scenario"></span>
+          <select id="ctl-scenario">
+            <option value="main" data-i18n="sc_main"></option>
+            <option value="original" data-i18n="sc_original"></option>
+            <option value="loaded" data-i18n="sc_loaded"></option>
+          </select>
+        </label>
+      </div>
+      <div class="map-layout">
+        <div id="leaflet-map" aria-label="Map"></div>
+        <aside id="dept-panel" class="dept-panel"></aside>
+      </div>
+      <p class="note" data-i18n="map_note"></p>
+    </section>
     <section id="trends" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
     <section id="priorities" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
     <section id="method" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
