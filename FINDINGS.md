@@ -608,3 +608,61 @@ excludes zero.*
 - **Implication:** The RQ4 ranking must be tested across all three
   scenarios; a department ranked high in all three is a robust priority.
 - **Status:** Verified.
+
+## Phase 3, Step 3.2 – Feature table (2026-12-19)
+
+### F51. Almost half the departments are not reliably measured on both layers
+- **Observation (2025, ≥ 30 tests per layer):** of 58 departments, 30 are
+  reliable on both Wi-Fi and cellular, 8 on cellular only, 4 on Wi-Fi only,
+  16 on neither.
+- **Use in Phase 3:** the 30 reliable on both (28 excluding Wouri and
+  Mfoundi) feed the clustering and the "upgrade quality" list; the 28
+  others feed the "measure first" list.
+- **Interpretation:** cellular-only reliability (8 departments) is
+  consistent with scarce Wi-Fi access in the north (F47).
+- **Output:** data/processed/features_2025.parquet (58 rows, 44 columns).
+- **Status:** Verified.
+
+## Phase 3, Step 3.3 – Clustering (2026-12-19)
+
+### F52. Weak structure on all features; moderate structure after PCA (updated)
+- **K-means on 10 standardised features (28 departments reliable on both
+  layers, excluding metropolises, 2025):** silhouette 0.203–0.224 for
+  k = 2–6; stability (mean ARI, 200 resamples) 0.379–0.662; k = 5–6 give
+  groups of 1–2. No k reaches 0.3.
+- **K-means on the first 3 principal components (61.6% of variance; one
+  alternative declared after the weak first result):** silhouette 0.265,
+  0.344, 0.351, 0.367, 0.387 (k = 2–6); stability 0.388, 0.735, 0.672,
+  0.618, 0.613; smallest group 12, 5, 4, 3, 2.
+- **Decision:** main typology = k = 3 on 3 components (both thresholds met,
+  highest stability). The 10-feature result is reported as sensitivity.
+- **Caveats:** silhouette is naturally higher in fewer dimensions, so the
+  stability gain (0.58 → 0.74) is the stronger evidence; the components omit
+  38.4% of the variation.
+- **Interpretation:** measured departments vary mostly along a continuum,
+  with a moderate three-way structure once correlated features are combined.
+- **Status:** Verified. Phase 3 hypothesis 2 partly supported (3 profiles,
+  silhouette ≥ 0.3 only after PCA).
+  ### F53. Three robust department profiles
+- **Method:** K-means, k = 3, on the first 3 principal components (PC1 30.2%:
+  measurement and Wi-Fi presence; PC2 17.0%: cellular quality, reversed;
+  PC3 14.4%: cellular upload vs Wi-Fi quality and load ratio).
+- **Checks:** Ward hierarchical clustering gives identical groups (ARI =
+  1.000); agreement with the 10-feature k = 4 typology ARI = 0.815.
+  Dendrogram: profile 2 separates at merge distance ~10.5, profiles 0 and 1
+  at ~9, within-group merges below 6.
+- **Profiles (medians, 2025):**
+  - **Secondary urban hubs (5):** Fako, Mefou-et-Afamba, Mefou-et-Akono,
+    Mezam, Mifi. Measured 39.9% (Wi-Fi) / 37.5% (cellular); Usable+ 91.5% /
+    82.8%; Wi-Fi latency 94 ms; density 391/km².
+  - **Cellular-dependent, weakest quality (12):** Bamboutos, Bénoué,
+    Diamaré, Dja-et-Lobo, Koung-Khi, Mayo-Danay, Mayo-Rey, Mayo-Sava, Meme,
+    Menoua, Moungo, Vina. Measured 6.8% / 8.0%; Usable+ 78.3% / 81.1%;
+    cellular latency 137 ms; fewer Wi-Fi than cellular tests; density 169/km².
+  - **Sparse, fine at rest, fragile under load (11):** Haut-Nkam,
+    Haut-Nyong, Lekié, Logone-et-Chari, Lom-et-Djérem, Mvila, Ndé, Noun,
+    Nyong-et-Kellé, Océan, Sanaga-Maritime. Measured 6.9% / 10.4%; Usable+
+    80.0% / 86.1%; cellular latency 93 ms; load ratio 20.1; density 34/km².
+- **Figures:** reports/figures/p3_profile_map_pca_2025.png,
+  p3_dendrogram_pca_2025.png
+- **Status:** Verified. Phase 3 hypothesis 6 supported.

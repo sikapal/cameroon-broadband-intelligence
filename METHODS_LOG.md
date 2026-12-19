@@ -201,3 +201,15 @@
   requirement is the same whether the connection is busy or not.
 - **Use:** Stress scenario, reported alongside the main and original
   scenarios, and used in the robustness test of the RQ4 ranking.
+
+  ## 2026-12-19 – Clustering: weak structure, one pre-declared alternative
+- **Observation:** K-means on 10 standardised features (28 departments)
+  gives silhouette 0.20–0.22 for k = 2–6; k = 5–6 produce groups of 1–2.
+- **Decision:** Keep k = 4 as a descriptive typology (silhouette 0.220,
+  stability 0.579, smallest group 5). Check with hierarchical clustering
+  (Ward). Test ONE alternative, added after seeing the weak silhouette:
+  K-means on the first 3 principal components. No other variants.
+- **Reason:** Several features are correlated; PCA removes redundancy.
+  Limiting to one declared alternative avoids searching for a favourable
+  result.
+- **Note:** The priority lists (Steps 3.4–3.5) do not depend on the clustering.

@@ -77,3 +77,7 @@
 
    ### Phase 3 results
 1. Supported: cellular 1.7–2.1% in every quarter of 2025 (F49).
+
+2. Partly supported: 10 features give silhouette 0.20–0.22 (not supported);
+   3 principal components give k = 3 with silhouette 0.344 and stability
+   0.735 (F52).
