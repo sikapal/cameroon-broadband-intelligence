@@ -4,10 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cameroon Broadband Intelligence</title>
+    <meta name="description" content="Où internet est réellement utilisable au Cameroun, et où on ne le sait pas. Tableau de bord bilingue fondé sur les tests de vitesse Ookla, 2024–2026.">
+  <meta property="og:title" content="Qualité d'internet au Cameroun · Internet quality in Cameroon">
+  <meta property="og:description" content="Environ 1 Camerounais sur 4 vit là où une connexion utilisable est confirmée ; pour près de 20 millions de personnes, on ne sait pas.">
+  <meta property="og:image" content="https://broadband.sikapal.org/og.png">
+  <meta property="og:url" content="https://broadband.sikapal.org/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M8 24h3v-5H8zm6 0h3v-9h-3zm6 0h3V10h-3z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <noscript><p class="error">Ce tableau de bord nécessite JavaScript. · This dashboard requires JavaScript.</p></noscript>
   <header class="top">
     <div class="brand">
       <h1 data-i18n="title"></h1>
@@ -19,7 +27,7 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
+    <nav class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="facts" data-i18n="tab_facts"></button>
     <button type="button" role="tab" data-tab="map" data-i18n="tab_map"></button>
     <button type="button" role="tab" data-tab="trends" data-i18n="tab_trends"></button>
@@ -27,6 +35,18 @@
     <button type="button" role="tab" data-tab="method" data-i18n="tab_method"></button>
   </nav>
 
+  <div class="tab-select-wrap">
+    <label for="tab-select" class="visually-hidden" data-i18n="menu_label"></label>
+    <select id="tab-select">
+      <option value="facts" data-i18n="tab_facts"></option>
+      <option value="map" data-i18n="tab_map"></option>
+      <option value="trends" data-i18n="tab_trends"></option>
+      <option value="priorities" data-i18n="tab_priorities"></option>
+      <option value="method" data-i18n="tab_method"></option>
+    </select>
+  </div>
+
+  <main>
   <main>
     <section id="facts" class="panel" role="tabpanel">
       <h2 data-i18n="facts_title"></h2>
@@ -149,7 +169,13 @@
       </div>
       <p class="note" data-i18n="prio_note"></p>
     </section>
-     <section id="method" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+        <section id="method" class="panel" role="tabpanel" hidden>
+      <h2 data-i18n="method_title"></h2>
+      <div class="prose" data-i18n-html="method_body"></div>
+      <h3 data-i18n="sources_title"></h3>
+      <ul id="sources-list" class="prose"></ul>
+      <p class="prose" data-i18n-html="links_body"></p>
+    </section>
 
     <p id="load-error" class="error" hidden></p>
   </main>
@@ -164,4 +190,5 @@
   <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

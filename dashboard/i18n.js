@@ -89,7 +89,41 @@ const I18N = {
     profile_other: "—",
     people: "habitants",
     prio_note: "Les données ne distinguent pas les opérateurs : ces priorités concernent des territoires, pas un réseau en particulier.",
-  },
+        method_title: "Méthode et sources",
+    sources_title: "Sources des données",
+    updated: "Données mises à jour le",
+    method_body: `
+      <h3>D'où viennent les données ?</h3>
+      <p>De tests de vitesse réalisés volontairement par les utilisateurs de l'application Speedtest d'Ookla, publiés chaque trimestre sous forme de carreaux d'environ 600 m de côté. Seuls les tests faits depuis un téléphone avec une localisation GPS précise sont inclus. La couche « fixe » d'Ookla correspond aux téléphones connectés en Wi-Fi, y compris derrière une box 4G ou un partage de connexion ; la couche « mobile » correspond aux téléphones sur le réseau cellulaire.</p>
+      <h3>Que veut dire « utilisable » ?</h3>
+      <table class="kv tiers-table">
+        <tr><th>Niveau</th><th>Réception</th><th>Envoi</th><th>Latence au repos</th></tr>
+        <tr><td>Bon</td><td>≥ 10 Mbit/s</td><td>≥ 3 Mbit/s</td><td>&lt; 100 ms</td></tr>
+        <tr><td>Utilisable</td><td>≥ 3 Mbit/s</td><td>≥ 1 Mbit/s</td><td>&lt; 300 ms</td></tr>
+        <tr><td>Basique</td><td>≥ 1 Mbit/s</td><td>—</td><td>—</td></tr>
+        <tr><td>Faible</td><td>&lt; 1 Mbit/s</td><td>—</td><td>—</td></tr>
+      </table>
+      <p>Le niveau « Utilisable » permet un appel vidéo ou un cours en ligne. Le scénario « strict » exige une latence inférieure à 100 ms pour ce niveau ; le scénario « sous charge » applique les seuils à la latence mesurée pendant que la connexion est saturée, soit le pire cas.</p>
+      <h3>Comment lire les indicateurs</h3>
+      <ul>
+        <li><strong>Population mesurée :</strong> part des habitants qui vivent dans un carreau où au moins un test a été réalisé dans l'année.</li>
+        <li><strong>Utilisable parmi les personnes mesurées :</strong> part de ces habitants dont le carreau atteint le niveau « Utilisable » ou mieux.</li>
+        <li><strong>Utilisable confirmé :</strong> habitants à la fois mesurés et au niveau « Utilisable », rapportés à toute la population. C'est un minimum : des habitants non mesurés peuvent aussi avoir un bon service.</li>
+        <li>Un département avec moins de 30 tests dans l'année est marqué « données insuffisantes » : sa qualité n'est pas évaluée.</li>
+      </ul>
+      <h3>Comment les priorités sont établies</h3>
+      <p>« Améliorer la qualité » combine l'écart de qualité, le nombre de personnes concernées, la demande, la dégradation récente et la congestion. « Mesurer d'abord » combine la population non mesurée, la densité et le manque de mesures. Chaque liste est recalculée avec des milliers de pondérations aléatoires et, pour la première, trois scénarios de latence : seuls les départements qui restent en tête dans la plupart des cas sont retenus.</p>
+      <h3>Limites</h3>
+      <ul>
+        <li>« Non mesuré » ne veut pas dire « non connecté ».</li>
+        <li>Les tests sont volontaires : ils surreprésentent les utilisateurs urbains et déjà connectés.</li>
+        <li>Ookla ne publie que des moyennes par carreau, pas la distribution des tests.</li>
+        <li>Les données ne distinguent pas les opérateurs.</li>
+        <li>Quelques appareils qui testent beaucoup peuvent influencer un trimestre ; les tendances ont été vérifiées sans ces trimestres.</li>
+      </ul>`,
+    links_body: `Code, méthode et données dérivées : <a href="https://github.com/sikapal/cameroon-broadband-intelligence">dépôt GitHub</a> · Article scientifique : prépublication à venir · Réalisé par <a href="https://sikapal.org">Sikapa Lucien</a>.`, 
+    menu_label: "Choisir une section",
+},
   en: {
     title: "Internet quality in Cameroon",
     subtitle: "Where internet is actually usable, and where we don't know · 2024 Q1 – 2026 Q3",
@@ -179,5 +213,39 @@ const I18N = {
     profile_other: "—",
     people: "people",
     prio_note: "The data does not distinguish operators: these priorities concern areas, not a particular network.",  
+         method_title: "Method and sources",
+    sources_title: "Data sources",
+    updated: "Data updated on",
+    method_body: `
+      <h3>Where does the data come from?</h3>
+      <p>From speed tests run voluntarily by users of Ookla's Speedtest app, published every quarter as tiles of about 600 m. Only tests from phones with precise GPS location are included. Ookla's "fixed" layer is phones on Wi-Fi, including behind a 4G home router or a hotspot; the "mobile" layer is phones on the cellular network.</p>
+      <h3>What does "usable" mean?</h3>
+      <table class="kv tiers-table">
+        <tr><th>Tier</th><th>Download</th><th>Upload</th><th>Idle latency</th></tr>
+        <tr><td>Good</td><td>≥ 10 Mbps</td><td>≥ 3 Mbps</td><td>&lt; 100 ms</td></tr>
+        <tr><td>Usable</td><td>≥ 3 Mbps</td><td>≥ 1 Mbps</td><td>&lt; 300 ms</td></tr>
+        <tr><td>Basic</td><td>≥ 1 Mbps</td><td>—</td><td>—</td></tr>
+        <tr><td>Poor</td><td>&lt; 1 Mbps</td><td>—</td><td>—</td></tr>
+      </table>
+      <p>The "Usable" tier allows a video call or an online class. The "strict" scenario requires latency under 100 ms for that tier; the "under load" scenario applies the thresholds to latency measured while the connection is saturated, i.e. the worst case.</p>
+      <h3>How to read the indicators</h3>
+      <ul>
+        <li><strong>Population measured:</strong> share of people living in a tile with at least one test in the year.</li>
+        <li><strong>Usable among measured people:</strong> share of those people whose tile reaches the "Usable" tier or better.</li>
+        <li><strong>Confirmed usable:</strong> people both measured and at "Usable", as a share of the whole population. It is a minimum: unmeasured people may also have good service.</li>
+        <li>A department with fewer than 30 tests in the year is marked "insufficient data": its quality is not assessed.</li>
+      </ul>
+      <h3>How the priorities are set</h3>
+      <p>"Upgrade quality" combines the quality gap, the number of people affected, demand, recent decline and congestion. "Measure first" combines unmeasured population, density and lack of measurement. Each list is recomputed with thousands of random weightings and, for the first, three latency scenarios: only departments that stay at the top in most cases are kept.</p>
+      <h3>Limitations</h3>
+      <ul>
+        <li>"Unmeasured" does not mean "unconnected".</li>
+        <li>Tests are voluntary: they over-represent urban, already connected users.</li>
+        <li>Ookla only publishes averages per tile, not the distribution of tests.</li>
+        <li>The data does not distinguish operators.</li>
+        <li>A few heavy-testing devices can influence a quarter; trends were checked without those quarters.</li>
+      </ul>`,
+    links_body: `Code, method and derived data: <a href="https://github.com/sikapal/cameroon-broadband-intelligence">GitHub repository</a> · Scientific article: preprint coming soon · Made by <a href="https://sikapal.org">Sikapa Lucien</a>.`,
+    menu_label: "Choose a section",
 },
 };

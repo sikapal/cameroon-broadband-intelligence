@@ -61,7 +61,12 @@ function renderFacts() {
 }
 
 function renderFooter() {
-  if (state.data.meta) document.getElementById("citation").textContent = state.data.meta.citation[state.lang];
+  const meta = state.data.meta;
+  if (!meta) return;
+  document.getElementById("citation").textContent =
+    `${meta.citation[state.lang]} · ${t("updated")} ${meta.generated}.`;
+  document.getElementById("sources-list").innerHTML = meta.sources.map((s) =>
+    `<li><a href="${s.url}">${s.name}</a>${s.license ? ` · ${s.license}` : ""}</li>`).join("");
 }
 
 // ======================= Map =======================
@@ -266,14 +271,14 @@ function lineChart(id, labels, datasets, opts = {}) {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: { labels: { color: text } },
+        legend: { labels: { color: text, usePointStyle: true, boxWidth: 8 } },
         tooltip: { callbacks: { label: (c) =>
           `${c.dataset.label}: ${c.parsed.y == null ? "—" : fmt(c.parsed.y, opts.digits ?? 1)}${opts.unit ?? ""}` } },
       },
       scales: {
         x: { ticks: { color: text }, grid: { color: grid } },
         y: { type: opts.log ? "logarithmic" : "linear", min: opts.min, max: opts.max,
-             title: { display: true, text: opts.yTitle, color: text },
+             title: { display: !!opts.yTitle, text: opts.yTitle, color: text },
              ticks: { color: text }, grid: { color: grid } },
       },
     },
@@ -295,13 +300,13 @@ function renderTrends() {
     data: series(mv, (d) => d.layer === L && d.metro_group === g, col, periods),
     borderColor: GROUP_COLORS[g], backgroundColor: GROUP_COLORS[g], tension: 0.2, spanGaps: true,
   }));
-  lineChart("ch-usable", labels, groups(SCEN_COL[trendState.scenario]),
-            { unit: pctSign(), yTitle: t("ind_usable"), min: 0, max: 100 });
+    lineChart("ch-usable", labels, groups(SCEN_COL[trendState.scenario]),
+            { unit: pctSign(), min: 0, max: 100 });
   lineChart("ch-measured", labels, groups("share_pop_measured"),
-            { unit: pctSign(), yTitle: t("ind_measured"), min: 0, max: 100 });
+            { unit: pctSign(), min: 0, max: 100 });
   const lat = [["wifi", "avg_lat_ms", false], ["cell", "avg_lat_ms", false],
                ["wifi", "avg_lat_down_ms", true], ["cell", "avg_lat_down_ms", true]].map(([lay, col, loaded]) => ({
-    label: `${t(lay === "wifi" ? "layer_wifi" : "layer_cell")} · ${t(loaded ? "lat_loaded_short" : "lat_idle_short")}`,
+       label: `${t(lay === "wifi" ? "layer_wifi" : "layer_cell").replace(/^./, (c) => c.toUpperCase())} · ${t(loaded ? "lat_loaded_short" : "lat_idle_short")}`,
     data: series(nat, (d) => d.layer === lay, col, periods),
     borderColor: lay === "wifi" ? "#0868ac" : "#e08214",
     backgroundColor: lay === "wifi" ? "#0868ac" : "#e08214",
@@ -439,6 +444,7 @@ function applyLang(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.title = t("title");
   try { localStorage.setItem("lang", lang); } catch (e) {}
   renderFacts();
@@ -451,6 +457,8 @@ function applyLang(lang) {
 function showTab(id) {
   if (!TABS.includes(id)) id = "facts";
   state.tab = id;
+  const sel = document.getElementById("tab-select");
+  if (sel) sel.value = id;
   TABS.forEach((tab) => { document.getElementById(tab).hidden = tab !== id; });
   document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
   history.replaceState(null, "", `${location.pathname}${location.search}#${id}`);
@@ -465,6 +473,7 @@ function showTab(id) {
 async function init() {
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  document.getElementById("tab-select")?.addEventListener("change", (e) => showTab(e.target.value));
   applyLang(initialLang());
   showTab(location.hash.slice(1));
     try {
