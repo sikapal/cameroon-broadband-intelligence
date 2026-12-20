@@ -87,9 +87,69 @@
       </div>
       <p class="note" data-i18n="map_note"></p>
     </section>
-    <section id="trends" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
-    <section id="priorities" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
-    <section id="method" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
+         <section id="trends" class="panel" role="tabpanel" hidden>
+      <h2 data-i18n="trends_title"></h2>
+      <div class="controls">
+        <label><span data-i18n="ctl_layer"></span>
+          <select id="tr-layer">
+            <option value="wifi" data-i18n="layer_wifi_full"></option>
+            <option value="cell" data-i18n="layer_cell_full"></option>
+          </select>
+        </label>
+        <label><span data-i18n="ctl_scenario"></span>
+          <select id="tr-scenario">
+            <option value="main" data-i18n="sc_main"></option>
+            <option value="original" data-i18n="sc_original"></option>
+            <option value="loaded" data-i18n="sc_loaded"></option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption data-i18n="ch_usable_title"></figcaption>
+          <div class="chart"><canvas id="ch-usable"></canvas></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption data-i18n="ch_measured_title"></figcaption>
+          <div class="chart"><canvas id="ch-measured"></canvas></div>
+        </figure>
+        <figure class="chart-card wide">
+          <figcaption data-i18n="ch_latency_title"></figcaption>
+          <div class="chart"><canvas id="ch-latency"></canvas></div>
+          <p class="note" data-i18n="ch_latency_note"></p>
+        </figure>
+      </div>
+      <p class="note" data-i18n="trends_note"></p>
+    </section>
+
+    <section id="priorities" class="panel" role="tabpanel" hidden>
+      <h2 data-i18n="prio_title"></h2>
+      <p data-i18n="prio_intro"></p>
+      <div class="chart-grid">
+        <figure class="chart-card">
+          <figcaption data-i18n="list_upgrade"></figcaption>
+          <p class="note" data-i18n="upgrade_desc"></p>
+          <div class="chart tall"><canvas id="ch-upgrade"></canvas></div>
+        </figure>
+        <figure class="chart-card">
+          <figcaption data-i18n="list_measure"></figcaption>
+          <p class="note" data-i18n="measure_desc"></p>
+          <div class="chart tall"><canvas id="ch-measure"></canvas></div>
+        </figure>
+      </div>
+      <div class="prio-map-wrap">
+        <div id="prio-map" aria-label="Map"></div>
+        <div class="prio-legend">
+          <div><span class="sw" style="background:#0868ac"></span><span data-i18n="leg_up_robust"></span></div>
+          <div><span class="sw" style="background:#7bccc4"></span><span data-i18n="leg_up_likely"></span></div>
+          <div><span class="sw" style="background:#6a3d9a"></span><span data-i18n="leg_me_robust"></span></div>
+          <div><span class="sw" style="background:#b8a3d6"></span><span data-i18n="leg_me_likely"></span></div>
+          <div><span class="sw" style="background:#efeee9"></span><span data-i18n="leg_none"></span></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="prio_note"></p>
+    </section>
+     <section id="method" class="panel" role="tabpanel" hidden><p data-i18n="coming_soon"></p></section>
 
     <p id="load-error" class="error" hidden></p>
   </main>
